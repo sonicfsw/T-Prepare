@@ -1,0 +1,9 @@
+# Environment files with local secrets
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Keep templates commit-friendly
+!.env.example
+!**/.env.example
