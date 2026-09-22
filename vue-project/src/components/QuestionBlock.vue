@@ -2,20 +2,16 @@
   <div class="question-block">
       <h2 class="subject-name">{{ subjectName }}</h2>
       <p class="creation-date">Дата создания: {{ creationDate }}</p>
+      <p class="question-count">Вопросов: {{ questionCount }}</p>
   </div>
 </template>
 <script>
 export default {
   props: {
-    ubjectId: Number,
+    subjectId: String,
     subjectName: String,
     questionCount: Number,
     creationDate: String
-  },
-  computed: {
-    questionCount() {
-      return this.questions ? this.questions.length : 0;
-    }
   }
 };
 </script>

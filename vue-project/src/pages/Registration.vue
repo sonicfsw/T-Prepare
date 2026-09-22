@@ -44,7 +44,7 @@
   </template>
   
   <script>
-  import axios from 'axios';
+  import { loginUser, registerUser } from '@/services/security';
   export default {
     data() {
       return {
@@ -56,28 +56,20 @@
       methods: {
   async handleRegistration() {
     try {
-      const response = await axios.post('http://127.0.0.1:8000/auth/register/', {
+      await registerUser({
         username: this.username,
         email: this.email,
         password: this.password,
       });
-
-      console.log("Регистрация прошла успешно:", response.data);
-
+      await loginUser({ email: this.email, password: this.password });
 
       this.username = "";
       this.email = "";
       this.password = "";
 
-      this.$router.push({ name: 'home' }); 
+      this.$router.push({ name: 'personalaccount' }); 
     } catch (error) {
-      if (error.response) {
-        console.error("Ошибка регистрации:", error.response.data);
-        alert("Ошибка регистрации: " + error.response.data.message);
-      } else {
-        console.error("Сетевая ошибка:", error.message);
-        alert("Произошла ошибка при регистрации. Попробуйте снова.");
-      }
+      alert(error.message || "Произошла ошибка при регистрации. Попробуйте снова.");
     }
   },
       }}

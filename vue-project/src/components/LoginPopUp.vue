@@ -40,15 +40,19 @@
               required
             />
           </div>
+          <p v-if="errorMessage" class="form-group__hint show">{{ errorMessage }}</p>
           <button type="submit" class="popUp__btn-login btn">Войти</button>
         </form>
+        <button class="popUp__btn-google btn" @click="handleGoogleLogin">
+          Войти через Google
+        </button>
         <button class="popUp__btn-register btn" @click="handleRegister">Регистрация</button>
       </div>
     </div>
   </template>
   
   <script>
-  import axios from 'axios';
+  import { loginUser, startGoogleLogin } from '@/services/security';
   export default {
     data() {
       return {
@@ -56,8 +60,8 @@
         password: "",
         showEmailError: false, 
         showHint: false, // Для отображения подсказки о валидации email
-        showEmailError: false, // Для отображения ошибки email
         timeoutId: null, // Для задержки валидации
+        errorMessage: "",
     };
     },
     methods: {
@@ -76,42 +80,24 @@
   // Проверка email
   if (!this.email.includes('@')) {
     this.showEmailError = true;
+    this.errorMessage = "Введите корректную почту.";
     return;
   }
 
   try {
-    // Создаем объект FormData
-    const formData = new FormData();
-    formData.append('username', this.email); // Добавляем email как username
-    formData.append('password', this.password); // Добавляем пароль
-
-    // Отправляем запрос с form-data
-    const response = await axios.post('http://127.0.0.1:8000/auth/login/', formData, {
-      headers: {
-        'Content-Type': 'multipart/form-data', // Указываем тип контента
-      },
-    });
-
-    // Обработка успешного ответа
-    if (!response.data.success) {
-      console.log("Успешный вход:", response.data);
-      this.closePopup(); // Закрываем попап (если он есть)
-      localStorage.setItem('token', response.data.token); // Сохраняем токен
-
-      // Перенаправляем в личный кабинет
-      this.$router.push({ name: 'personalaccount' }); // Используем имя маршрута 'personalaccount'
-    } else {
-      console.error("Ошибка входа:", response.data.message);
-      alert(response.data.message); // Показываем ошибку пользователю
-    }
+    await loginUser({ email: this.email, password: this.password });
+    this.closePopup();
+    this.$router.push({ name: 'personalaccount' });
   } catch (error) {
-    console.error("Ошибка при входе:", error);
-    alert("Произошла ошибка при входе. Попробуйте снова."); // Общая ошибка
+    this.errorMessage = error.message || "Произошла ошибка при входе. Попробуйте снова.";
   }
 },
       handleRegister() {
         this.closePopup();
         this.$router.push({ name: "registration" });
+      },
+      handleGoogleLogin() {
+        startGoogleLogin();
       },
       closePopup() {
         this.$emit("close");
@@ -155,13 +141,21 @@
   }
  }  
     &__btn-register,
-    &__btn-login{
+    &__btn-login,
+    &__btn-google{
         box-sizing: border-box;
         padding: 10px 15px;
         font-family: @font3;
     }
     &__btn-login{
         margin-bottom: 15px;
+    }
+    &__btn-google{
+        width: 100%;
+        margin-bottom: 15px;
+        background: white;
+        border: 1px solid #dadce0;
+        color: #202124;
     }
   &__content {
     background-color: @light_gray;

@@ -8,11 +8,20 @@
         </svg>
       </button>
       <div class="popup__listing" v-show="isExpanded">
-        <ol>
-          <li v-for="(question, index) in questions" :key="index">
-            {{ question.question }}
-          </li>
-        </ol>
+        <div v-for="(question, index) in editableQuestions" :key="question.id" class="popup__question-editor">
+          <label>
+            Вопрос {{ index + 1 }}
+            <textarea v-model="question.question" class="popup__textarea"></textarea>
+          </label>
+          <label>
+            Правильный ответ
+            <input v-model="question.correct_answer" class="popup__input" type="text">
+          </label>
+          <label v-for="(_, wrongIndex) in question.wrong_answers" :key="wrongIndex">
+            Неправильный вариант {{ wrongIndex + 1 }}
+            <input v-model="question.wrong_answers[wrongIndex]" class="popup__input" type="text">
+          </label>
+        </div>
       </div>
       
       <div class="popup__buttons">
@@ -25,7 +34,8 @@
         <button @click="toggleQuestions" class="toggle-btn btn">
           {{ isExpanded ? 'Скрыть вопросы' : 'Показать вопросы' }}
         </button>
-        <button class="test-btn btn"  @click="goToExam" :subject-name="selectedSubject?.name" :questions="selectedSubject?.questions">Создать тест</button>
+        <button class="test-btn btn" @click="saveChanges">Сохранить</button>
+        <button class="test-btn btn"  @click="goToExam">Создать тест</button>
       </div>
       
     </div>
@@ -43,6 +53,7 @@ export default {
   },
   props: {
     subjectName: String,
+    subjectId: String,
     questions: Array,
     selectedSubject: {
     type: Object,
@@ -55,27 +66,42 @@ export default {
       isPopupVisible: true,
       isSharePopupVisible: false,
       visibleCount: 10, // Сколько вопросов показывать
+      editableQuestions: [],
     };
   },
-  computed: {
-    visibleQuestions() {
-      return this.questions.slice(0, this.visibleCount);
+  mounted() {
+    this.editableQuestions = this.cloneQuestions(this.questions);
+  },
+  watch: {
+    questions(value) {
+      this.editableQuestions = this.cloneQuestions(value);
     }
   },
   methods: {
+    cloneQuestions(questions) {
+      return (questions || []).map((question) => ({
+        ...question,
+        wrong_answers: [...(question.wrong_answers || [])],
+      }));
+    },
     toggleQuestions() {
       this.isExpanded = !this.isExpanded; 
     },
     close() {
       this.$emit('close');
     },
+    saveChanges() {
+      this.$emit('update-subject', {
+        id: this.subjectId,
+        name: this.subjectName,
+        questions: this.editableQuestions,
+      });
+    },
     goToExam() {
-    const questionsString = JSON.stringify(this.questions);
     this.$router.push({ 
       path: '/exam', 
       query: { 
-        subject: this.subjectName, 
-        questions: questionsString 
+        subjectId: this.subjectId
       }
     });
 
@@ -116,6 +142,28 @@ export default {
   max-height: 200px; /* Ограничиваем максимальную высоту */
   overflow-y: auto; /* Добавляем вертикальную прокрутку */
   padding-right: 10px; /* Отступ для вертикального скроллбара */
+}
+
+.popup__question-editor {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.popup__input,
+.popup__textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 4px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-family: @font3;
+}
+
+.popup__textarea {
+  min-height: 70px;
+  resize: vertical;
 }
 
 .popup__buttons {

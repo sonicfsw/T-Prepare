@@ -13,8 +13,9 @@
       </div>
       <div class="profile__user">
         <h1 class="profile__username">
-          Привет, {{ username }}!
+          Привет, {{ session?.username || username }}!
         </h1>
+        <p class="profile__role">Роль: {{ roleLabel }}</p>
         <div class="profile__user-content">
           <p class="profile__user-text">Проверим твои знания?</p>
         <button class = "profile__newblock-btn" @click="isUploadPopupVisible = true">
@@ -28,11 +29,16 @@
     </div>
     
 
-    <div class="profile__question-block" v-for="subject in subjects" :key="subject.id">
+    <p v-if="visibleSubjects.length === 0" class="profile__empty">
+      Пока нет сохраненных блоков вопросов. Загрузите JSON/TXT для локальной обработки или PDF/DOC/DOCX через сервер обработки.
+    </p>
+
+    <div class="profile__question-block" v-for="subject in visibleSubjects" :key="subject.id">
       <QuestionCard
         :subject-id="subject.id"
         :subject-name="subject.name"
         :creation-date="subject.creationDate"
+        :question-count="subject.questions.length"
       />
 
       <div class="button-container">
@@ -41,34 +47,59 @@
       </div>
 
     </div>
-    <Popup v-if="isPopupOpen" :subject-name="selectedSubject?.name" :questions="selectedSubject?.questions.questions" @close="closePopup" />
+    <Popup
+      v-if="isPopupOpen"
+      :subject-id="selectedSubject?.id"
+      :subject-name="selectedSubject?.name"
+      :questions="selectedSubject?.questions"
+      @close="closePopup"
+      @update-subject="updateExistingSubject"
+    />
 
-    <UploadPopUp v-if="isUploadPopupVisible" @close="isUploadPopupVisible = false" @addSubject="addNewSubject" />
+    <UploadPopUp v-if="isUploadPopupVisible" @close="isUploadPopupVisible = false" @add-subject="addNewSubject" />
     <div class ="background-img">
-      <img src = @/assets/background2.png/>
+      <img src="@/assets/background2.png" alt="">
     </div>
   </main>
 </template>
 
 <script>
-import { ref, onMounted } from 'vue';
 import Popup from '@/components/PopUp.vue';
 import QuestionCard from '@/components/QuestionBlock.vue';
 import UploadPopUp from '@/components/UploadPopUp.vue';
+import {
+  deleteSubject as removeSubject,
+  getSession,
+  getSubjects,
+  saveSubject,
+  updateSubject,
+} from '@/services/security';
 
 export default {
   components: { QuestionCard, Popup, UploadPopUp },
   data() {
     return {
       username: "user",
-      subjects: [
-        { id: 1, name: 'Программирование', creationDate: new Date().toLocaleDateString(), questions: [] },
-        { id: 2, name: 'Математика', creationDate: new Date().toLocaleDateString(), questions: [] }
-      ],
+      session: null,
+      subjects: [],
       isPopupOpen: false,
       selectedSubject: null,
       isUploadPopupVisible: false
     };
+  },
+  computed: {
+    isAdmin() {
+      return this.session?.role === "admin";
+    },
+    roleLabel() {
+      return this.isAdmin ? "администратор" : "пользователь";
+    },
+    visibleSubjects() {
+      if (this.isAdmin) {
+        return this.subjects;
+      }
+      return this.subjects.filter((subject) => subject.ownerId === this.session?.userId);
+    }
   },
   methods: {
   openPopup(subject) {
@@ -78,33 +109,52 @@ export default {
   closePopup() {
     this.isPopupOpen = false;
   },
-  addNewSubject(subjectName, jsonData) {
-    const newSubject = {
-      id: this.subjects.length + 1,
-      name: subjectName,
-      creationDate: new Date().toLocaleDateString(),
-      questionCount: jsonData.length,  // Количество вопросов из JSON
-      questions: jsonData,  // Сохраняем вопросы
-    };
-    this.subjects.push(newSubject);
-    this.saveSubjectsToLocalStorage();
+  async addNewSubject(subjectName, jsonData, sourceFileName, sourceType, file) {
+    try {
+      const subject = await saveSubject({
+        name: subjectName,
+        questions: jsonData,
+        sourceFileName,
+        sourceType,
+        file,
+      });
+      this.subjects = [subject, ...this.subjects];
+    } catch (error) {
+      alert(error.message || "Не удалось сохранить блок вопросов.");
+    }
   },
-  deleteSubject(subjectId) {
-    this.subjects = this.subjects.filter(subject => subject.id !== subjectId);
-    this.saveSubjectsToLocalStorage();
+  async deleteSubject(subjectId) {
+    try {
+      await removeSubject(subjectId);
+      this.subjects = await getSubjects();
+    } catch (error) {
+      alert(error.message || "Не удалось удалить блок вопросов.");
+    }
   },
-  saveSubjectsToLocalStorage() {
-    localStorage.setItem('subjects', JSON.stringify(this.subjects));
+  async updateExistingSubject(payload) {
+    try {
+      const subject = await updateSubject({
+        subjectId: payload.id,
+        name: payload.name,
+        questions: payload.questions,
+      });
+      this.subjects = this.subjects.map((item) => item.id === subject.id ? subject : item);
+      this.selectedSubject = subject;
+    } catch (error) {
+      alert(error.message || "Не удалось сохранить изменения.");
+    }
   },
-  loadSubjectsFromLocalStorage() {
-    const savedSubjects = localStorage.getItem('subjects');
-    if (savedSubjects) {
-      this.subjects = JSON.parse(savedSubjects);
+  async loadData() {
+    this.session = getSession();
+    try {
+      this.subjects = await getSubjects();
+    } catch (error) {
+      alert(error.message || "Не удалось загрузить данные личного кабинета.");
     }
   }
 },
 mounted() {
-  this.loadSubjectsFromLocalStorage();
+  this.loadData();
 }
 };
 </script>
@@ -171,6 +221,11 @@ mounted() {
   &__username {
     font-family: @font1;
     font-size: 40px;
+  }
+
+  &__role,
+  &__empty {
+    font-family: @font3;
   }
 
   &__user-text {

@@ -1,14 +1,14 @@
 <template>
     <div class="exam-page">
       <div class="exam-page__container">
-        <h2 class="exam-page__title">{{ subject }}</h2>
+        <h2 class="exam-page__title">{{ subject?.name || 'Тест' }}</h2>
         
-        <div v-if="randomQuestions.length > 0">
-          <div v-for="(question, index) in randomQuestions" :key="index" class="question">
+        <div v-if="examQuestions.length > 0">
+          <div v-for="(question, index) in examQuestions" :key="question.id" class="question">
             <p>{{ question.question }}</p>
   
             <!-- Для каждого варианта ответа создаем radio button с label -->
-            <div v-for="(option, idx) in question.allOptions" :key="idx" class="option">
+            <div v-for="(option, idx) in question.options" :key="idx" class="option">
               <input 
                 type="radio" 
                 :id="`question-${index}-option-${idx}`" 
@@ -36,42 +36,40 @@
   </template>
   
   <script>
+  import { audit, createTest, submitTest } from '@/services/security';
+
   export default {
     data() {
       return {
-        subject: this.$route.query.subject || 'Неизвестный предмет', // Получаем название из маршрута
-        questions: this.$route.query.questions ? JSON.parse(this.$route.query.questions) : [], // Получаем вопросы из маршрута
+        subject: null,
+        testId: null,
+        examQuestions: [],
         answers: {},  // Модель для сохранения выбранных вариантов
         result:null,
         resultMessage: '',
       };
     },
-    computed: {
-      randomQuestions() {
-        if (this.questions && Array.isArray(this.questions) && this.questions.length > 0) {
-          let shuffled = [...this.questions];  // Копия массива вопросов
-          shuffled.sort(() => 0.5 - Math.random());  // Перемешивание вопросов
-          // Процесс формирования всех вариантов ответа (правильный + неправильные)
-          shuffled.forEach(question => {
-            question.allOptions = this.allOptions(question);
-          });
-          return shuffled.slice(0, 3);  // Берем только 3 случайных вопроса
-        }
-        return [];
-      }
+    mounted() {
+      this.loadExam();
     },
     methods: {
-  // Составляем все варианты ответа (правильный + неправильные)
-  allOptions(question) {
-  const correctAnswer = question.correct_answer;
-  return [correctAnswer, ...question.wrong_answers]; // Создаем массив с правильным и неправильными ответами
+  async loadExam() {
+    try {
+      const test = await createTest(this.$route.query.subjectId);
+      this.testId = test.id;
+      this.subject = { id: test.subject_id, name: test.subject_name };
+      this.examQuestions = test.questions || [];
+      audit("test.open", { subjectId: this.subject.id, questionsCount: this.examQuestions.length });
+    } catch {
+      audit("test.open_failed", { subjectId: this.$route.query.subjectId });
+      this.resultMessage = "Не удалось открыть тест. Вернитесь в личный кабинет и попробуйте снова.";
+    }
 },
 
-
-  checkAnswers() {
+  async checkAnswers() {
     let correctCount = 0; // Обнуляем счетчик перед каждым запуском теста
 
-    this.randomQuestions.forEach((question, index) => {
+    this.examQuestions.forEach((question, index) => {
       // Проверяем, что ответ был выбран
       if (this.answers[index] !== undefined) {
         // Сравниваем выбранный ответ с правильным (первым элементом массива answers)
@@ -82,12 +80,17 @@
     });
 
     // Формируем сообщение в зависимости от количества правильных ответов
-    if (correctCount === this.randomQuestions.length) {
+    if (correctCount === this.examQuestions.length) {
       this.resultMessage = `Поздравляю! Вы ответили правильно на все ${correctCount} вопроса.`;
     } else {
-      this.resultMessage = `Вы ответили правильно на ${correctCount} из ${this.randomQuestions.length} вопросов.`;
+      this.resultMessage = `Вы ответили правильно на ${correctCount} из ${this.examQuestions.length} вопросов.`;
     }
     this.result = correctCount; // Сохраняем результат
+    try {
+      await submitTest({ testId: this.testId, answers: this.answers });
+    } catch (error) {
+      this.resultMessage = `${this.resultMessage} Результат не удалось сохранить на сервере.`;
+    }
   },
   goToPersonalAccount() {
     this.$router.push({path: '/personalaccount' })

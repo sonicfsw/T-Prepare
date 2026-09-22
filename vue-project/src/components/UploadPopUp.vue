@@ -6,7 +6,7 @@
           Введите название блока вопросов:
           <input v-model="subjectName" type="text" class="upload__input" placeholder="Программирование" />
           <div class="upload__image">
-            <input type="file" @change="handleFileUpload" id="fileInput" style="display:none" />
+            <input type="file" @change="handleFileUpload" id="fileInput" style="display:none" accept=".json,.txt,.doc,.docx,.pdf" />
             <img class="upload__image1 image" src="@/assets/upload.png" alt="Загрузить файлы" @click="triggerFileInput" />
             <img class="upload__image2 image" src="@/assets/upload2.png" alt="Загрузить файлы" />
           </div>
@@ -14,6 +14,8 @@
 
         <!-- Индикатор загрузки -->
         <div v-if="isUploading" class="loader"></div>
+        <p v-if="selectedFileName" class="upload-popup__status">Файл: {{ selectedFileName }}</p>
+        <p v-if="errorMessage" class="upload-popup__error">{{ errorMessage }}</p>
 
         <button class="close-btn btn" @click="$emit('close')">
           <svg class="close-btn__icon" width="20" height="20" viewBox="0 0 24 24">
@@ -22,19 +24,24 @@
         </button>
         <div class="upload-popup__buttons">
           <button class="upload__btn btn" @click="uploadToServer" :disabled="isUploading">Загрузить в формат QuizAI</button>
-          <button class="upload__btn-alt btn" :disabled="isUploading">Загрузить в формат самопроверки</button>
+          <button class="upload__btn-alt btn" @click="createSelfCheck" :disabled="isUploading">Загрузить в формат самопроверки</button>
         </div>
       </div>
     </div>
 </template>
 
 <script>
+import { audit, normalizeQuestions, questionsFromPlainText } from '@/services/security';
+
 export default {
   data() {
     return {
       subjectName: '',
       fileData: null,
       jsonData: null,
+      selectedFileName: "",
+      plainText: "",
+      errorMessage: "",
       isUploading: false // Флаг загрузки
     };
   },
@@ -44,71 +51,72 @@ export default {
       document.getElementById('fileInput').click();
     },
     handleFileUpload(event) {
-  const file = event.target.files[0];
-  if (file && (file.type === "application/json" ||
-               file.type === "application/msword" ||
-               file.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document" ||
-               file.type === "text/plain")) {
-    
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      if (file.type === "application/json") {
-        try {
-          this.jsonData = JSON.parse(e.target.result);
+      const file = event.target.files[0];
+      this.errorMessage = "";
+      this.jsonData = null;
+      this.plainText = "";
 
-        } catch (err) {
-          alert("Ошибка: неверный JSON-файл.");
-        }
-      } else {
-        this.fileData = file;
+      if (!file) {
+        return;
       }
-    };
 
-    if (file.type === "text/plain") {
-      reader.readAsText(file);
-    } else {
+      const allowedExtensions = ["json", "txt", "doc", "docx", "pdf"];
+      const extension = file.name.split(".").pop()?.toLowerCase();
+
+      if (!allowedExtensions.includes(extension)) {
+        this.errorMessage = "Пожалуйста, загрузите JSON, TXT, PDF, DOC или DOCX файл.";
+        audit("file.rejected", { fileName: file.name, reason: "unsupported_format" });
+        return;
+      }
+
       this.fileData = file;
-    }
-  } else {
-    alert('Пожалуйста, загрузите JSON, DOC, DOCX или TXT файл.');
-  }
+      this.selectedFileName = file.name;
+      audit("file.selected", { fileName: file.name, type: extension });
+
+      if (extension === "json" || extension === "txt") {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            if (extension === "json") {
+              this.jsonData = normalizeQuestions(JSON.parse(e.target.result));
+            } else {
+              this.plainText = e.target.result;
+              this.jsonData = questionsFromPlainText(this.plainText);
+            }
+          } catch {
+            this.errorMessage = "Файл выбран, но его содержимое не удалось разобрать.";
+          }
+        };
+        reader.readAsText(file);
+      }
 },
 async uploadToServer() {
   if (this.subjectName && this.fileData) {
     try {
       this.isUploading = true;
+      this.errorMessage = "";
 
-      const formData = new FormData();
-      formData.append("file", this.fileData, this.fileData.name);
-      formData.append("subject", this.subjectName);
-
-      const response = await fetch("https://t-prepai.onrender.com/process_test", {
-        method: "POST",
-        body: formData,
-      });
-
-      if (response.ok) {
-        const result = await response.json();
-        localStorage.setItem('uploadedJsonData', JSON.stringify(result));
-        this.jsonData = result;
-
-        // Вызываем emit только один раз после успешной загрузки
-        this.$emit('add-subject', this.subjectName, this.jsonData);
-        this.$emit('close');
-        alert("Загрузка успешна! Данные сохранены.");
-      } else {
-        const errorResponse = await response.json();
-        throw new Error(errorResponse.message || "Ошибка на сервере");
-      }
+      this.$emit('add-subject', this.subjectName, this.jsonData, this.fileData.name, "server", this.fileData);
+      this.$emit('close');
+      audit("file.submit_to_backend", { fileName: this.fileData.name });
     } catch (error) {
-      console.error("Ошибка при отправке данных:", error);
-      alert("Ошибка при отправке данных");
+      this.errorMessage = error.message || "Ошибка при отправке данных.";
+      audit("file.processing_failed", { fileName: this.fileData.name, message: this.errorMessage });
     } finally {
       this.isUploading = false;
     }
   } else {
-    alert("Введите название блока и загрузите файл!");
+    this.errorMessage = "Введите название блока и загрузите файл.";
   }
+},
+createSelfCheck() {
+  if (!this.subjectName || !this.jsonData?.length) {
+    this.errorMessage = "Для самопроверки нужен JSON или TXT с вопросами.";
+    return;
+  }
+
+  this.$emit('add-subject', this.subjectName, this.jsonData, this.fileData?.name || "manual", "self-check", null);
+  this.$emit('close');
 }
 
   },
@@ -143,6 +151,14 @@ async uploadToServer() {
     padding: 20px;
     border-radius: 5px;
    text-align: center;
+  }
+  &__status,
+  &__error {
+    font-family: @font3;
+    font-size: 14px;
+  }
+  &__error {
+    color: @dark_orange;
   }
   .upload {
     display: flex;

@@ -1,4 +1,5 @@
 <script>
+import { getSession, logoutUser } from '@/services/security';
 
 export default {
 
@@ -18,9 +19,36 @@ export default {
         title: "Личный кабинет",
         path: "/personalaccount",
       }
-    ]
+    ],
+    session: null
     };
   },
+  mounted() {
+    this.refreshSession();
+    window.addEventListener("storage", this.refreshSession);
+    window.addEventListener("tprepare-session-changed", this.refreshSession);
+  },
+  beforeUnmount() {
+    window.removeEventListener("storage", this.refreshSession);
+    window.removeEventListener("tprepare-session-changed", this.refreshSession);
+  },
+  methods: {
+    refreshSession() {
+      this.session = getSession();
+      const hasAdminTab = this.tabs.some((tab) => tab.path === "/admin");
+      if (this.session?.role === "admin" && !hasAdminTab) {
+        this.tabs.push({ title: "Админ", path: "/admin" });
+      }
+      if (this.session?.role !== "admin" && hasAdminTab) {
+        this.tabs = this.tabs.filter((tab) => tab.path !== "/admin");
+      }
+    },
+    async logout() {
+      await logoutUser();
+      this.session = null;
+      this.$router.push({ name: "home" });
+    }
+  }
 };
 </script>
 
@@ -52,6 +80,7 @@ export default {
             {{ tab.title }}
           </RouterLink>
       </nav>
+      <button v-if="session" class="page-header__logout" @click="logout">Выйти</button>
       </div>
     </header>
 </template>
@@ -80,6 +109,19 @@ export default {
     display: flex;
     padding-top:30px;
     margin-left: auto;
+  }
+
+  &__logout {
+    margin-top: 22px;
+    margin-left: 40px;
+    height: 36px;
+    padding: 0 18px;
+    background: @black;
+    color: @white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: @font3;
   }
 
   &__nav-item {

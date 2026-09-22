@@ -16,7 +16,7 @@
 export default {
   data() {
     return {
-      referralLink: 'http://127.0.0.1:8000/test/51f54002-fb7b-4091-ba42-148455a32757',
+      referralLink: `${window.location.origin}/personalaccount`,
     };
   },
 };
