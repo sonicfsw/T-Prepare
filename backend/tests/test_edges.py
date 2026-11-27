@@ -1,6 +1,7 @@
 """Boundary and characterization tests; no external AI or production databases."""
 import json
 from io import BytesIO
+from zipfile import BadZipFile
 from types import SimpleNamespace
 from datetime import datetime, timezone, timedelta
 
@@ -8,6 +9,7 @@ import pytest
 from bson import ObjectId
 from django.core.files.uploadedfile import SimpleUploadedFile
 from pypdf import PdfWriter
+from pypdf.errors import PdfReadError
 from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 
 from core.services import documents, generation
@@ -30,7 +32,8 @@ def test_extensions_and_size_boundaries(settings, extension, size):
 @pytest.mark.parametrize('extension', ['json', 'pdf', 'docx'])
 @pytest.mark.parametrize('data', [b'', b'broken content'])
 def test_corrupt_structured_files(extension, data):
-    with pytest.raises(Exception):
+    error = {'json': json.JSONDecodeError, 'pdf': PdfReadError, 'docx': BadZipFile}[extension]
+    with pytest.raises(error):
         documents.parse_uploaded_questions(SimpleUploadedFile('file.' + extension, data))
 
 

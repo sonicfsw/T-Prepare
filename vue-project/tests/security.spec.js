@@ -103,6 +103,7 @@ test("logout clears the browser session even when network fails", async (t) => {
 test("Google session bridge sends cookies, stores token and handles malformed errors", async (t) => {
   api.startGoogleLogin();
   assert.equal(new URL(window.location.href).pathname, "/accounts/google/login/");
+  assert.equal(new URL(window.location.href).searchParams.get("process"), "login");
   const fetch = expectRequest(t, "/auth/social/session/", {
     payload: { user, token: "oauth" }, check: (options) => assert.equal(options.credentials, "include"),
   });
