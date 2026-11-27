@@ -1,5 +1,13 @@
+// @vitest-environment node
 import assert from "node:assert/strict";
-import { beforeEach, test } from "node:test";
+import { beforeEach, afterEach, it, vi } from "vitest";
+afterEach(() => vi.restoreAllMocks());
+const test = (name, run) => it(name, () => run({ mock: {
+  method(object, key, implementation) {
+    const spy = vi.spyOn(object, key).mockImplementation(implementation);
+    return { mock: { restore: () => spy.mockRestore(), callCount: () => spy.mock.calls.length } };
+  },
+} }));
 import * as api from "../src/services/security.js";
 
 const sessionKey = "tprepare.session";
@@ -168,4 +176,33 @@ test("admin overview, users, audit and result lists translate API collections", 
   assert.equal((await api.getAdminUsers())[0].isActive, false);
   assert.equal((await api.getAuditRecords())[0].event, "auth.login_success");
   assert.equal((await api.getResults())[0].correctCount, 0);
+});
+
+test('registration sends full payload and admin role is not dropped', async t => {
+  const fetch = expectRequest(t, '/auth/register/', { method: 'POST', payload: { user }, check: ({ body }) => assert.deepEqual(JSON.parse(body), { username: 'Student', email: user.email, password: 'Secret123' }) });
+  await api.registerUser({ username: 'Student', email: user.email, password: 'Secret123' }); fetch.mock.restore();
+  expectRequest(t, '/admin/users/u1/', { method: 'PUT', payload: { user: { ...user, role: 'admin' } }, check: ({ body }) => assert.deepEqual(JSON.parse(body), { role: 'admin', is_active: false }) });
+  assert.equal((await api.updateAdminUser({ userId: 'u1', role: 'admin', isActive: false })).role, 'admin');
+});
+
+test('list contracts use GET, empty responses fall back and OAuth errors propagate', async t => {
+  for (const [path, call, payload] of [
+    ['/subjects/', api.getSubjects, { subjects: [block] }], ['/results/', api.getResults, { results: [result] }],
+    ['/admin/users/', api.getAdminUsers, { users: [user] }], ['/audit/', api.getAuditRecords, { audit: [] }],
+    ['/admin/overview/', api.getAdminOverview, { stats: { users: 1 } }],
+  ]) {
+    const mock = expectRequest(t, path, { payload }); await call(); assert.equal(mock.mock.callCount(), 1); mock.mock.restore();
+  }
+  const mock = expectRequest(t, '/auth/social/session/', { status: 401, payload: { message: 'Cancelled' } });
+  await assert.rejects(api.completeSocialLogin(), /Cancelled/); mock.mock.restore();
+  t.mock.method(globalThis, 'fetch', async () => Response.json({}));
+  for (const call of [api.getSubjects, api.getResults, api.getAdminUsers, api.getAuditRecords]) assert.deepEqual(await call(), []);
+  assert.deepEqual(await api.getSubjectStats('s1'), {});
+  assert.deepEqual(await api.getAdminOverview(), { stats: {}, subjects: [], results: [] });
+});
+
+test('questions object, blank and fallback fields retain current semantics', () => {
+  assert.deepEqual(api.normalizeQuestions({ questions: [{ correctAnswer: ' a ', wrong_answers: [' a ', ' b ', ' b ', 'c'] }] }), [{ id: 'q-1', question: 'Вопрос 1', correct_answer: 'a', wrong_answers: ['a', 'b', 'b'], tags: [] }]);
+  assert.deepEqual(api.normalizeQuestions({}), []);
+  assert.deepEqual(api.questionsFromPlainText(' \n'), []);
 });

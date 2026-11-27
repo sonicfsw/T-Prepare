@@ -7,6 +7,8 @@ os.environ.update(
     MONGO_URI="mongodb://127.0.0.1:27017/?connect=false",
     MONGO_DB_NAME="tprepare_test_unused",
     OPENAI_API_KEY="",
+    GOOGLE_OAUTH_CLIENT_ID="test-only",
+    GOOGLE_OAUTH_CLIENT_SECRET="test-only",
     MAX_UPLOAD_SIZE="10485760",
     FRONTEND_URL="http://localhost:5173",
     FRONTEND_ORIGINS="http://localhost:5173",
