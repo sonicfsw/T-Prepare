@@ -1,0 +1,7 @@
+# Minimum patched versions for transitive dependencies found by pip-audit.
+# Applied by requirements.txt to both runtime and test installations.
+oauthlib>=4.0.1
+certifi>=2026.10.18
+dnspython>=2.9.2
+PyJWT>=2.15.0
+urllib3>=2.8.0

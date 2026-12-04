@@ -1,0 +1,280 @@
+Запускаю все тесты. PASSED / ✓ — прошёл, FAILED / × — ошибка.
+
+========================================================================
+Сервер: Django (unit + интеграционные)
+========================================================================
+============================= test session starts ==============================
+platform darwin -- Python 3.14.5, pytest-9.2.0, pluggy-1.7.0 -- /Users/sonic_fsw/T-Prepare-1/backend/.venv/bin/python
+cachedir: .pytest_cache
+django: version: 5.2.19, settings: tprepare_backend.test_settings (from ini)
+rootdir: /Users/sonic_fsw/T-Prepare-1/backend
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.14.8, cov-7.1.0, anyio-4.15.0, django-4.14.0
+collecting ... collected 97 items
+
+tests/test_api.py::test_oauth_session_bridge_without_external_provider PASSED [  1%]
+tests/test_edges.py::test_oauth_existing_email_and_second_user_role PASSED [  2%]
+tests/test_api.py::test_registration_login_duplicate_and_audit PASSED    [  3%]
+tests/test_api.py::test_profile_validation_and_password_change PASSED    [  4%]
+tests/test_api.py::test_upload_update_delete_and_isolation PASSED        [  5%]
+tests/test_api.py::test_invalid_uploads_leave_no_blocks_and_write_audit PASSED [  6%]
+tests/test_api.py::test_scoring_stats_persistence_and_ownership PASSED   [  7%]
+tests/test_api.py::test_test_generation_caps_sample_and_preserves_options PASSED [  8%]
+tests/test_api.py::test_admin_permissions_last_admin_and_backup PASSED   [  9%]
+tests/test_api.py::test_protected_routes_require_session[/auth/me/] PASSED [ 10%]
+tests/test_api.py::test_protected_routes_require_session[/subjects/] PASSED [ 11%]
+tests/test_api.py::test_protected_routes_require_session[/results/] PASSED [ 12%]
+tests/test_api.py::test_protected_routes_require_session[/admin/overview/] PASSED [ 13%]
+tests/test_api.py::test_protected_routes_require_session[/audit/] PASSED [ 14%]
+tests/test_api.py::test_protected_routes_require_session[/admin/backup/] PASSED [ 15%]
+tests/test_api.py::test_malformed_identifiers_are_not_found[/subjects/bad/] PASSED [ 16%]
+tests/test_api.py::test_malformed_identifiers_are_not_found[/subjects/bad/stats/] PASSED [ 17%]
+tests/test_api.py::test_malformed_identifiers_are_not_found[/tests/bad/] PASSED [ 18%]
+tests/test_api.py::test_malformed_identifiers_are_not_found[/results/bad/] PASSED [ 19%]
+tests/test_api.py::test_health_and_cors_preflight PASSED                 [ 20%]
+tests/test_edges.py::test_extensions_and_size_boundaries[3-json] PASSED  [ 21%]
+tests/test_edges.py::test_extensions_and_size_boundaries[3-txt] PASSED   [ 22%]
+tests/test_edges.py::test_extensions_and_size_boundaries[3-doc] PASSED   [ 23%]
+tests/test_edges.py::test_extensions_and_size_boundaries[3-docx] PASSED  [ 24%]
+tests/test_edges.py::test_extensions_and_size_boundaries[3-pdf] PASSED   [ 25%]
+tests/test_edges.py::test_extensions_and_size_boundaries[4-json] PASSED  [ 26%]
+tests/test_edges.py::test_extensions_and_size_boundaries[4-txt] PASSED   [ 27%]
+tests/test_edges.py::test_extensions_and_size_boundaries[4-doc] PASSED   [ 28%]
+tests/test_edges.py::test_extensions_and_size_boundaries[4-docx] PASSED  [ 29%]
+tests/test_edges.py::test_extensions_and_size_boundaries[4-pdf] PASSED   [ 30%]
+tests/test_edges.py::test_extensions_and_size_boundaries[5-json] PASSED  [ 31%]
+tests/test_edges.py::test_extensions_and_size_boundaries[5-txt] PASSED   [ 32%]
+tests/test_edges.py::test_extensions_and_size_boundaries[5-doc] PASSED   [ 34%]
+tests/test_edges.py::test_extensions_and_size_boundaries[5-docx] PASSED  [ 35%]
+tests/test_edges.py::test_extensions_and_size_boundaries[5-pdf] PASSED   [ 36%]
+tests/test_edges.py::test_corrupt_structured_files[-json] PASSED         [ 37%]
+tests/test_edges.py::test_corrupt_structured_files[-pdf] PASSED          [ 38%]
+tests/test_edges.py::test_corrupt_structured_files[-docx] PASSED         [ 39%]
+tests/test_edges.py::test_corrupt_structured_files[broken content-json] PASSED [ 40%]
+tests/test_edges.py::test_corrupt_structured_files[broken content-pdf] PASSED [ 41%]
+tests/test_edges.py::test_corrupt_structured_files[broken content-docx] PASSED [ 42%]
+tests/test_edges.py::test_empty_text_files[txt] PASSED                   [ 43%]
+tests/test_edges.py::test_empty_text_files[doc] PASSED                   [ 44%]
+tests/test_edges.py::test_real_pdf_with_text PASSED                      [ 45%]
+tests/test_edges.py::test_normalization_items_trim_truncate_and_characterize_duplicates PASSED [ 46%]
+tests/test_edges.py::test_serializer_preserves_input_timezone PASSED     [ 47%]
+tests/test_edges.py::test_generation_without_key PASSED                  [ 48%]
+tests/test_edges.py::test_generator_accepts_incomplete_duplicates_placeholders[wrong0] PASSED [ 49%]
+tests/test_edges.py::test_generator_accepts_incomplete_duplicates_placeholders[wrong1] PASSED [ 50%]
+tests/test_edges.py::test_generator_accepts_incomplete_duplicates_placeholders[wrong2] PASSED [ 51%]
+tests/test_edges.py::test_generation_service_error PASSED                [ 52%]
+tests/test_edges.py::test_imported_json_is_generated_and_service_failure_is_atomic PASSED [ 53%]
+tests/test_edges.py::test_oversize_upload_does_not_write PASSED          [ 54%]
+tests/test_edges.py::test_sample_boundaries[1] PASSED                    [ 55%]
+tests/test_edges.py::test_sample_boundaries[9] PASSED                    [ 56%]
+tests/test_edges.py::test_sample_boundaries[10] PASSED                   [ 57%]
+tests/test_edges.py::test_sample_boundaries[11] PASSED                   [ 58%]
+tests/test_edges.py::test_score_database[correct-2] PASSED               [ 59%]
+tests/test_edges.py::test_score_database[wrong-0] PASSED                 [ 60%]
+tests/test_edges.py::test_score_database[mixed-1] PASSED                 [ 61%]
+tests/test_edges.py::test_score_database[omitted-0] PASSED               [ 62%]
+tests/test_edges.py::test_weighted_statistics_and_delete_keeps_history PASSED [ 63%]
+tests/test_edges.py::test_admin_edits_other_block_and_accounts PASSED    [ 64%]
+tests/test_edges.py::test_logout_does_not_revoke_and_password_validation_is_atomic PASSED [ 65%]
+tests/test_edges.py::test_cli_backup_uses_isolated_database_and_reports_write_error PASSED [ 67%]
+tests/test_edges.py::test_profile_mutations_are_atomic PASSED            [ 68%]
+tests/test_edges.py::test_all_security_headers_and_foreign_origin PASSED [ 69%]
+tests/test_edges.py::test_subject_creation_reads_and_overview_match_database PASSED [ 70%]
+tests/test_edges.py::test_mutating_invalid_ids_do_not_write[/subjects/bad/tests/-post] PASSED [ 71%]
+tests/test_edges.py::test_mutating_invalid_ids_do_not_write[/tests/bad/submit/-post] PASSED [ 72%]
+tests/test_edges.py::test_mutating_invalid_ids_do_not_write[/admin/users/bad/-put] PASSED [ 73%]
+tests/test_edges.py::test_registration_http_validation_never_writes[payload0] PASSED [ 74%]
+tests/test_edges.py::test_registration_http_validation_never_writes[payload1] PASSED [ 75%]
+tests/test_edges.py::test_registration_http_validation_never_writes[payload2] PASSED [ 76%]
+tests/test_edges.py::test_registration_http_validation_never_writes[payload3] PASSED [ 77%]
+tests/test_edges.py::test_registration_http_validation_never_writes[payload4] PASSED [ 78%]
+tests/test_edges.py::test_multipart_persists_original_answers PASSED     [ 79%]
+tests/test_edges.py::test_zero_stats_and_admin_creates_own_test_on_foreign_block PASSED [ 80%]
+tests/test_units.py::test_password_rejects_short_and_single_character_classes[abc1234] PASSED [ 81%]
+tests/test_units.py::test_password_rejects_short_and_single_character_classes[abcdefgh] PASSED [ 82%]
+tests/test_units.py::test_password_rejects_short_and_single_character_classes[12345678] PASSED [ 83%]
+tests/test_units.py::test_password_accepts_exactly_eight_characters PASSED [ 84%]
+tests/test_units.py::test_invalid_identity_never_creates_account[  -a@example.com] PASSED [ 85%]
+tests/test_units.py::test_invalid_identity_never_creates_account[Name-invalid] PASSED [ 86%]
+tests/test_units.py::test_token_valid_expired_malformed_and_disabled PASSED [ 87%]
+tests/test_units.py::test_serialization_handles_nested_identifiers_and_utc_dates PASSED [ 88%]
+tests/test_units.py::test_question_aliases_and_option_padding[payload0] PASSED [ 89%]
+tests/test_units.py::test_question_aliases_and_option_padding[payload1] PASSED [ 90%]
+tests/test_units.py::test_blank_questions_and_missing_answers_are_removed PASSED [ 91%]
+tests/test_units.py::test_upload_validation_checks_inclusive_limit_and_extension PASSED [ 92%]
+tests/test_units.py::test_text_import_splits_questions_and_strips_numbering[txt-1. DNS?\n\n2) HTTP?-expected0] PASSED [ 93%]
+tests/test_units.py::test_text_import_splits_questions_and_strips_numbering[doc-1. HTTP?\xff-expected1] PASSED [ 94%]
+tests/test_units.py::test_docx_import_uses_real_document PASSED          [ 95%]
+tests/test_units.py::test_blank_pdf_yields_no_questions PASSED           [ 96%]
+tests/test_units.py::test_openai_adapter_parses_response_or_preserves_original[not JSON-old] PASSED [ 97%]
+tests/test_units.py::test_openai_adapter_parses_response_or_preserves_original[{"correct_answer": "new", "wrong_answers": ["a", "b", "c", "d"]}-new] PASSED [ 98%]
+tests/test_units.py::test_openai_adapter_parses_response_or_preserves_original[{}-old] PASSED [100%]
+
+- generated xml file: /var/folders/cz/2jj2rwf95j12v90j85rshpz80000gn/T/tprepare-tests-noazigo4/backend.xml -
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.14.5-final-0 _______________
+
+Name                                       Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------------
+core/__init__.py                               0      0      0      0   100%
+core/apps.py                                   4      0      0      0   100%
+core/management/__init__.py                    0      0      0      0   100%
+core/management/commands/__init__.py           0      0      0      0   100%
+core/management/commands/backup_mongo.py      12      0      0      0   100%
+core/repositories/__init__.py                  0      0      0      0   100%
+core/repositories/mongo.py                    26      0      8      0   100%
+core/security/__init__.py                      0      0      0      0   100%
+core/security/middleware.py                   27      0      4      0   100%
+core/services/__init__.py                      0      0      0      0   100%
+core/services/audit.py                         9      0      2      0   100%
+core/services/auth.py                        105      0     30      1    99%   111->120
+core/services/documents.py                    52      0     22      0   100%
+core/services/generation.py                   16      0      2      0   100%
+core/views.py                                354      9     96     12    95%   36, 117->119, 140, 154, 217, 253, 262->264, 287, 319, 334, 378, 459->461
+--------------------------------------------------------------------------------------
+TOTAL                                        605      9    164     13    97%
+Coverage XML written to file coverage.xml
+Coverage JSON written to file coverage.json
+Required test coverage of 80.0% reached. Total coverage: 97.14%
+============================== 97 passed in 0.93s ==============================
+
+========================================================================
+Клиент: Vue (сервисы + компоненты + маршруты)
+========================================================================
+
+> vue-project@0.0.0 test:coverage
+> vitest run --coverage --reporter=verbose --reporter=junit --outputFile=/var/folders/cz/2jj2rwf95j12v90j85rshpz80000gn/T/tprepare-tests-noazigo4/frontend.xml
+
+
+ RUN  v4.1.12 /Users/sonic_fsw/T-Prepare-1/vue-project
+      Coverage enabled with v8
+
+ ✓ tests/security.spec.js > normalization supports aliases, trims fields and rejects incomplete questions 2ms
+ ✓ tests/security.spec.js > login saves session and sends normalized bearer header on next request 18ms
+ ✓ tests/security.spec.js > 401 clears session while 403 retains it 1ms
+ ✓ tests/security.spec.js > logout clears the browser session even when network fails 0ms
+ ✓ tests/security.spec.js > Google session bridge sends cookies, stores token and handles malformed errors 1ms
+ ✓ tests/security.spec.js > file upload uses multipart and lets fetch set the boundary 0ms
+ ✓ tests/security.spec.js > POST /auth/register/ sends the expected request and returns usable data 0ms
+ ✓ tests/security.spec.js > PUT /auth/profile/ sends the expected request and returns usable data 0ms
+ ✓ tests/security.spec.js > POST /auth/change-password/ sends the expected request and returns usable data 0ms
+ ✓ tests/security.spec.js > POST /subjects/ sends the expected request and returns usable data 0ms
+ ✓ tests/security.spec.js > GET /subjects/s1/ sends the expected request and returns usable data 0ms
+ ✓ tests/security.spec.js > PUT /subjects/s1/ sends the expected request and returns usable data 0ms
+ ✓ tests/security.spec.js > DELETE /subjects/s1/ sends the expected request and returns usable data 0ms
+ ✓ tests/security.spec.js > GET /subjects/s1/stats/ sends the expected request and returns usable data 0ms
+ ✓ tests/security.spec.js > POST /subjects/s1/tests/ sends the expected request and returns usable data 0ms
+ ✓ tests/security.spec.js > GET /tests/t1/ sends the expected request and returns usable data 0ms
+ ✓ tests/security.spec.js > POST /tests/t1/submit/ sends the expected request and returns usable data 0ms
+ ✓ tests/security.spec.js > GET /results/r1/ sends the expected request and returns usable data 0ms
+ ✓ tests/security.spec.js > GET /admin/backup/ sends the expected request and returns usable data 0ms
+ ✓ tests/security.spec.js > PUT /admin/users/u1/ sends the expected request and returns usable data 0ms
+ ✓ tests/security.spec.js > admin overview, users, audit and result lists translate API collections 0ms
+ ✓ tests/security.spec.js > registration sends full payload and admin role is not dropped 0ms
+ ✓ tests/security.spec.js > list contracts use GET, empty responses fall back and OAuth errors propagate 0ms
+ ✓ tests/security.spec.js > questions object, blank and fallback fields retain current semantics 0ms
+stdout | tests/router.spec.js > route role=null path=/personalaccount
+[audit] access.denied { path: '/personalaccount' }
+
+stdout | tests/router.spec.js > route role=null path=/exam
+[audit] access.denied { path: '/exam' }
+
+stdout | tests/router.spec.js > route role=null path=/admin
+[audit] access.denied { path: '/admin' }
+
+stdout | tests/router.spec.js > route role=student path=/admin
+[audit] access.denied_admin_page { path: '/admin' }
+
+ ✓ tests/router.spec.js > route role=null path=/personalaccount 3ms
+ ✓ tests/router.spec.js > route role=null path=/exam 0ms
+ ✓ tests/router.spec.js > route role=null path=/admin 0ms
+ ✓ tests/router.spec.js > route role=student path=/admin 14ms
+ ✓ tests/router.spec.js > route role=student path=/exam 2ms
+ ✓ tests/router.spec.js > route role=admin path=/admin 13ms
+ ✓ tests/router.spec.js > route role=null path=/contacts 6ms
+ ✓ tests/components.spec.js > upload UI > emits actual server payload 77ms
+ ✓ tests/components.spec.js > upload UI > emits actual self-check payload 55ms
+ ✓ tests/components.spec.js > upload UI > handles missing inputs, TXT, malformed JSON and unsupported files 125ms
+ ✓ tests/components.spec.js > editor UI > saves edited text and keeps original props and options intact 6ms
+ ✓ tests/components.spec.js > editor UI > closing discards local edits and starting test does not save them 7ms
+ ✓ tests/components.spec.js > editor UI > share opens a generic account link and closes 8ms
+ ✓ tests/components.spec.js > exam UI > selects only one answer, submits and returns to account 9ms
+ ✓ tests/components.spec.js > exam UI > reopening creates a new test with no selected answers 7ms
+ ✓ tests/components.spec.js > exam UI > displays result-save failure and characterizes hidden load error 4ms
+ ✓ tests/components.spec.js > account integration > persists editor through API and handles failed save 15ms
+ ✓ tests/components.spec.js > account integration > filters student subjects, allows admin all, creates and deletes 17ms
+ ✓ tests/components.spec.js > account integration > reports load/create/delete errors 3ms
+ ✓ tests/components.spec.js > OAuth callback success/error=false 2ms
+ ✓ tests/components.spec.js > OAuth callback success/error=true 3ms
+
+ Test Files  3 passed (3)
+      Tests  45 passed (45)
+   Start at  17:19:12
+   Duration  991ms (transform 267ms, setup 0ms, import 357ms, tests 405ms, environment 513ms)
+
+JUNIT report written to /var/folders/cz/2jj2rwf95j12v90j85rshpz80000gn/T/tprepare-tests-noazigo4/frontend.xml
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   62.09 |    42.85 |   51.19 |   62.93 |                   
+ src               |       0 |      100 |       0 |       0 |                   
+  App.vue          |       0 |      100 |       0 |       0 | 2-18              
+ src/components    |    44.6 |    30.99 |   32.58 |   45.26 |                   
+  HelloWorld.vue   |       0 |        0 |     100 |       0 | 11-12             
+  ListArticles.vue |       0 |        0 |       0 |       0 | 2-70              
+  LoginPopUp.vue   |   15.15 |        0 |       0 |   15.62 | ...6,38-49,58-103 
+  PageFooter.vue   |       0 |      100 |       0 |       0 | 3-49              
+  PageHeader.vue   |       0 |        0 |       0 |       0 | 4-83              
+  PopUp.vue        |   89.28 |     93.1 |   85.71 |   88.46 | 18,22,91          
+  TheWelcome.vue   |       0 |        0 |       0 |       0 | 9-92              
+  UploadPopUp.vue  |   89.09 |    86.27 |      75 |   88.88 | ...,51,60,103-104 
+  WelcomeItem.vue  |       0 |      100 |     100 |       0 | 2-6               
+ ...omponents/card |       0 |        0 |       0 |       0 |                   
+  CardArticle.vue  |       0 |        0 |       0 |       0 | 2-15              
+ ...mponents/icons |       0 |        0 |     100 |       0 |                   
+  ...Community.vue |       0 |        0 |     100 |       0 | 2                 
+  ...mentation.vue |       0 |        0 |     100 |       0 | 2                 
+  ...Ecosystem.vue |       0 |        0 |     100 |       0 | 2                 
+  IconSupport.vue  |       0 |        0 |     100 |       0 | 2                 
+  IconTooling.vue  |       0 |        0 |     100 |       0 | 3                 
+ ...components/svg |       0 |        0 |     100 |       0 |                   
+  SvgLogo.vue      |       0 |        0 |     100 |       0 | 2                 
+ src/global        |       0 |      100 |     100 |       0 |                   
+  index.js         |       0 |      100 |     100 |       0 | 3                 
+ src/pages         |   60.54 |    29.11 |      50 |   61.27 |                   
+  AdminPanel.vue   |   29.68 |        0 |       0 |   31.14 | ...78,100,124-200 
+  ...hCallback.vue |     100 |       75 |     100 |     100 | 22                
+  ...alAccount.vue |   97.67 |    81.48 |   94.44 |    97.5 | 110               
+  Registration.vue |       0 |        0 |       0 |       0 | 2-72              
+  contacts.vue     |   66.66 |        0 |     100 |     100 | 31                
+  exam.vue         |     100 |     91.3 |     100 |     100 | 61,76             
+  index.vue        |   44.44 |        0 |       0 |      50 | 16-20,58-64       
+ src/pages/blog    |       0 |        0 |       0 |       0 |                   
+  [id].vue         |       0 |        0 |       0 |       0 | 2-52              
+ src/router        |   86.66 |      100 |   71.42 |   86.66 |                   
+  index.js         |   86.66 |      100 |   71.42 |   86.66 | 26-31             
+ src/services      |     100 |    95.04 |     100 |     100 |                   
+  security.js      |     100 |    95.04 |     100 |     100 | 1,62,145,306      
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 62.09% ( 362/583 )
+Branches     : 42.85% ( 225/525 )
+Functions    : 51.19% ( 107/209 )
+Lines        : 62.93% ( 343/545 )
+================================================================================
+
+========================================================================
+ИТОГ
+========================================================================
+
+[OK] Сервер: Django (unit + интеграционные) — 2.0 с
+  Прошло: 97; упало: 0; пропущено: 0
+
+[OK] Клиент: Vue (сервисы + компоненты + маршруты) — 1.4 с
+  Прошло: 45; упало: 0; пропущено: 0
+
+Всего по полученным отчётам: прошло 142, упало 0, пропущено 0.
+Все наборы тестов прошли успешно.

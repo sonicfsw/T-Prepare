@@ -1,0 +1,35 @@
+
+> vue-project@0.0.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 124 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                   0.67 kB │ gzip:  0.38 kB
+dist/assets/upload-C_ZCWN66.png                   4.76 kB
+dist/assets/upload2-5oSrEfTs.png                  5.02 kB
+dist/assets/TinkoffSans-Regular-ng8UzQc7.ttf     70.24 kB
+dist/assets/TinkoffSans-Bold-BxHcMdR2.ttf        70.89 kB
+dist/assets/TinkoffSans-Medium-CJ9e0ol9.ttf      71.27 kB
+dist/assets/dislike-irWVfNu3.png                159.05 kB
+dist/assets/solvepic-C3UHVD5e.png               392.35 kB
+dist/assets/map-BpevhAqO.png                    588.28 kB
+dist/assets/background1-Dt70qfD4.png          1,004.37 kB
+dist/assets/background2-Clh6zq2t.png          1,063.03 kB
+dist/assets/OAuthCallback-DkUecblE.css            0.55 kB │ gzip:  0.25 kB
+dist/assets/exam-BgKZCozb.css                     0.85 kB │ gzip:  0.37 kB
+dist/assets/contacts-C94-O8rp.css                 0.89 kB │ gzip:  0.39 kB
+dist/assets/Registration-Dq7AfzWZ.css             1.13 kB │ gzip:  0.47 kB
+dist/assets/AdminPanel-Cu5qe_r4.css               2.91 kB │ gzip:  0.91 kB
+dist/assets/PersonalAccount-BYZ_8z2p.css          6.34 kB │ gzip:  1.39 kB
+dist/assets/index-B7jG26Dy.css                    7.04 kB │ gzip:  1.51 kB
+dist/assets/OAuthCallback-KC2AxPm-.js             0.66 kB │ gzip:  0.46 kB
+dist/assets/contacts-CTNaCBVK.js                  0.86 kB │ gzip:  0.49 kB
+dist/assets/Registration-BtK3O19I.js              2.07 kB │ gzip:  0.97 kB
+dist/assets/exam-DjNPNB_w.js                      2.78 kB │ gzip:  1.34 kB
+dist/assets/AdminPanel-Z25yrzfZ.js                5.53 kB │ gzip:  2.09 kB
+dist/assets/PersonalAccount-DSgdoSaw.js          17.22 kB │ gzip:  5.95 kB
+dist/assets/index-D_Q3X2D2.js                   194.48 kB │ gzip: 76.11 kB
+✓ built in 571ms
