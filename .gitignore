@@ -7,3 +7,17 @@
 # Keep templates commit-friendly
 !.env.example
 !**/.env.example
+
+# Test environments and generated reports
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/.coverage
+**/coverage.xml
+**/coverage.json
+**/coverage/
+**/test-results/
+vue-project/node_modules/
+
+# Install JavaScript dependencies from package-lock.json, never vendor them
+/node_modules/
