@@ -20,11 +20,14 @@
             </div>
           </div>
         </div>
+        <div v-else-if="loadError" role="alert">
+          <p>{{ loadError }}</p>
+        </div>
         <div v-else>
           <p>Вопросы не загружены. Пожалуйста, загрузите вопросы.</p>
         </div>
         <div class="exam-page__buttons">
-            <button class="check-btn btn" @click="checkAnswers">Проверить ответы</button>
+            <button class="check-btn btn" :disabled="!testId || examQuestions.length === 0" @click="checkAnswers">Проверить ответы</button>
             <button class="back-btn btn" @click="goToPersonalAccount">Вернуться</button>
         </div>
         
@@ -47,6 +50,7 @@
         answers: {},  // Модель для сохранения выбранных вариантов
         result:null,
         resultMessage: '',
+        loadError: '',
       };
     },
     mounted() {
@@ -54,6 +58,7 @@
     },
     methods: {
   async loadExam() {
+    this.loadError = '';
     try {
       const test = await createTest(this.$route.query.subjectId);
       this.testId = test.id;
@@ -62,11 +67,12 @@
       audit("test.open", { subjectId: this.subject.id, questionsCount: this.examQuestions.length });
     } catch {
       audit("test.open_failed", { subjectId: this.$route.query.subjectId });
-      this.resultMessage = "Не удалось открыть тест. Вернитесь в личный кабинет и попробуйте снова.";
+      this.loadError = "Не удалось открыть тест. Вернитесь в личный кабинет и попробуйте снова.";
     }
 },
 
   async checkAnswers() {
+    if (!this.testId || this.examQuestions.length === 0) return;
     let correctCount = 0; // Обнуляем счетчик перед каждым запуском теста
 
     this.examQuestions.forEach((question, index) => {

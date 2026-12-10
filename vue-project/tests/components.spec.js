@@ -37,9 +37,16 @@ async function render(component, props = {}) {
 function button(w, text) { return w.findAll('button').find(b => b.text().includes(text)); }
 async function chooseFile(w, name, content) {
   const input = w.get('input[type=file]');
-  Object.defineProperty(input.element, 'files', { configurable: true, value: [new File([content], name)] });
+  const file = new File([content], name);
+  Object.defineProperty(input.element, 'files', { configurable: true, value: [file] });
   await input.trigger('change');
-  await vi.waitFor(() => expect(w.vm.jsonData || w.vm.errorMessage || /pdf|doc/.test(name)).toBeTruthy());
+  if (/\.(pdf|docx?)$/i.test(name)) {
+    await vi.waitFor(() => expect(w.vm.fileData).toBe(file));
+    expect(w.get('.upload-popup__status').text()).toContain(name);
+  } else {
+    await vi.waitFor(() => expect(w.vm.jsonData || w.vm.errorMessage).toBeTruthy());
+  }
+  return file;
 }
 describe('upload UI', () => {
   it.each(['server', 'self-check'])('emits actual %s payload', async mode => {
@@ -50,6 +57,14 @@ describe('upload UI', () => {
     const args = w.emitted('add-subject')[0];
     expect(args.slice(0, 4)).toEqual(['Network', questions.map(({options, ...q}) => ({ ...q, tags: [] })), 'Q.JSON', mode]);
     expect(mode === 'server' ? args[4] instanceof File : args[4] === null).toBe(true);
+    expect(w.emitted('close')).toHaveLength(1);
+  });
+  it.each(['test.pdf', 'test.doc', 'test.docx'])('selects and emits the actual document %s', async name => {
+    const { wrapper: w } = await render(Upload);
+    await w.get('input[type=text]').setValue('Network');
+    const file = await chooseFile(w, name, 'test document');
+    await button(w, 'QuizAI').trigger('click');
+    expect(w.emitted('add-subject')).toEqual([['Network', null, name, 'server', file]]);
     expect(w.emitted('close')).toHaveLength(1);
   });
   it('handles missing inputs, TXT, malformed JSON and unsupported files', async () => {
@@ -112,16 +127,20 @@ describe('exam UI', () => {
     expect(api.createTest).toHaveBeenCalledTimes(2);
     expect(second.findAll('input').some(r => r.element.checked)).toBe(false);
   });
-  it('displays result-save failure and characterizes hidden load error', async () => {
+  it('displays result-save failure', async () => {
     api.submitTest.mockRejectedValue(new Error('offline'));
     const { wrapper: w } = await render(Exam);
     await button(w, 'Проверить').trigger('click'); await flushPromises();
     expect(w.text()).toContain('0 из 1'); expect(w.text()).toContain('не удалось сохранить');
+  });
+  it('displays the exam load error and prevents submission', async () => {
     api.createTest.mockRejectedValue(new Error('offline'));
     const { wrapper: failed } = await render(Exam);
-    expect(failed.vm.resultMessage).toContain('Не удалось открыть');
-    expect(failed.text()).not.toContain('Не удалось открыть');
-    expect(failed.text()).toContain('Вопросы не загружены');
+    expect(failed.get('[role=alert]').text()).toContain('Не удалось открыть тест');
+    const check = button(failed, 'Проверить');
+    expect(check.element.disabled).toBe(true);
+    await check.trigger('click');
+    expect(api.submitTest).not.toHaveBeenCalled();
   });
 });
 describe('account integration', () => {
