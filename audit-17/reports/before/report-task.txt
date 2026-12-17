@@ -1,0 +1,6 @@
+projectKey=t-prepare
+serverUrl=http://127.0.0.1:19000
+serverVersion=26.12.0.136340
+dashboardUrl=http://127.0.0.1:19000/dashboard?id=t-prepare
+ceTaskId=b8f69f7d-1c02-46de-8858-bbc44695c59b
+ceTaskUrl=http://127.0.0.1:19000/api/ce/task?id=b8f69f7d-1c02-46de-8858-bbc44695c59b

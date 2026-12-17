@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+django: version: 5.2.20, settings: tprepare_backend.test_settings (from ini)
+rootdir: /private/tmp/tpr17/server
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0, anyio-4.16.0, django-4.14.0
+collected 103 items
+
+tests/test_api.py ..                                                     [  1%]
+tests/test_edges.py .                                                    [  2%]
+tests/test_api.py ...................                                    [ 21%]
+tests/test_edges.py .................................................... [ 71%]
+.........                                                                [ 80%]
+tests/test_units.py ....................                                 [100%]
+
+======================== 103 passed in 90.76s (0:01:30) ========================

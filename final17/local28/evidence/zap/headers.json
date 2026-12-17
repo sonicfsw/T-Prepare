@@ -1,0 +1,1397 @@
+[
+  [
+    "GET",
+    "http://127.0.0.1:5173/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: text/html",
+    "Cache-Control: no-cache",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/index-DDh-bpEi.js",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/javascript",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/index-Du7twxj7.css",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/css",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets",
+    "HTTP/1.0 0"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets",
+    "HTTP/1.0 0"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Bold-BxHcMdR2.ttf",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: font/ttf",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Regular-ng8UzQc7.ttf",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: font/ttf",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/auth/csrf/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "Cache-Control: max-age=0, no-cache, no-store, must-revalidate, private",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api",
+    "HTTP/1.0 0"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/auth",
+    "HTTP/1.0 0"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/auth/csrf",
+    "HTTP/1.0 0"
+  ],
+  [
+    "POST",
+    "http://127.0.0.1:18080/api/auth/login/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/auth/login",
+    "HTTP/1.0 0"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/PersonalAccount-Dn5KH_6C.css",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/css",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/PersonalAccount-B0SKaMf9.js",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/javascript",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Bold-BxHcMdR2.ttf",
+    "HTTP/1.1 304 Not Modified"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Regular-ng8UzQc7.ttf",
+    "HTTP/1.1 304 Not Modified"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/subjects/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/subjects",
+    "HTTP/1.0 0"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/auth/csrf/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "Cache-Control: max-age=0, no-cache, no-store, must-revalidate, private",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "POST",
+    "http://127.0.0.1:18080/api/auth/logout/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/auth/logout",
+    "HTTP/1.0 0"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: text/html",
+    "Cache-Control: no-cache",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/index-Du7twxj7.css",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/css",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/index-DDh-bpEi.js",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/javascript",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Bold-BxHcMdR2.ttf",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: font/ttf",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Regular-ng8UzQc7.ttf",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: font/ttf",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/auth/csrf/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "Cache-Control: max-age=0, no-cache, no-store, must-revalidate, private",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "POST",
+    "http://127.0.0.1:18080/api/auth/login/",
+    "HTTP/1.1 401 Unauthorized",
+    "Content-Type: application/json",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/personalaccount",
+    "HTTP/1.1 200 OK",
+    "Content-Type: text/html",
+    "Cache-Control: no-cache",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/index-Du7twxj7.css",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/css",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/index-DDh-bpEi.js",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/javascript",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Bold-BxHcMdR2.ttf",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: font/ttf",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Regular-ng8UzQc7.ttf",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: font/ttf",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: text/html",
+    "Cache-Control: no-cache",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/index-Du7twxj7.css",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/css",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/index-DDh-bpEi.js",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/javascript",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Regular-ng8UzQc7.ttf",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: font/ttf",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Bold-BxHcMdR2.ttf",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: font/ttf",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/auth/csrf/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "Cache-Control: max-age=0, no-cache, no-store, must-revalidate, private",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "POST",
+    "http://127.0.0.1:18080/api/auth/login/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/PersonalAccount-Dn5KH_6C.css",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/css",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/PersonalAccount-B0SKaMf9.js",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/javascript",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Regular-ng8UzQc7.ttf",
+    "HTTP/1.1 304 Not Modified"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Bold-BxHcMdR2.ttf",
+    "HTTP/1.1 304 Not Modified"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/subjects/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Medium-CJ9e0ol9.ttf",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: font/ttf",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/personalaccount",
+    "HTTP/1.1 200 OK",
+    "Content-Type: text/html",
+    "Cache-Control: no-cache",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/index-Du7twxj7.css",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/css",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/index-DDh-bpEi.js",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/javascript",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/PersonalAccount-B0SKaMf9.js",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/javascript",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/PersonalAccount-Dn5KH_6C.css",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/css",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Regular-ng8UzQc7.ttf",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: font/ttf",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Bold-BxHcMdR2.ttf",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: font/ttf",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/subjects/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Medium-CJ9e0ol9.ttf",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: font/ttf",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/auth/csrf/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "Cache-Control: max-age=0, no-cache, no-store, must-revalidate, private",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "POST",
+    "http://127.0.0.1:18080/api/subjects/",
+    "HTTP/1.1 201 Created",
+    "Content-Type: application/json",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/auth/csrf/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "Cache-Control: max-age=0, no-cache, no-store, must-revalidate, private",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "PUT",
+    "http://127.0.0.1:18080/api/subjects/6b23c2ee5ee14af5b3a10cac/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/subjects/6b23c2ee5ee14af5b3a10cac",
+    "HTTP/1.0 0"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/personalaccount",
+    "HTTP/1.1 200 OK",
+    "Content-Type: text/html",
+    "Cache-Control: no-cache",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/index-Du7twxj7.css",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/css",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/index-DDh-bpEi.js",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/javascript",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/PersonalAccount-B0SKaMf9.js",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/javascript",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/PersonalAccount-Dn5KH_6C.css",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/css",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/subjects/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Regular-ng8UzQc7.ttf",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: font/ttf",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Bold-BxHcMdR2.ttf",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: font/ttf",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/exam-BCf6mrOm.js",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/javascript",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/exam-BgKZCozb.css",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/css",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Bold-BxHcMdR2.ttf",
+    "HTTP/1.1 304 Not Modified"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Regular-ng8UzQc7.ttf",
+    "HTTP/1.1 304 Not Modified"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/auth/csrf/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "Cache-Control: max-age=0, no-cache, no-store, must-revalidate, private",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "POST",
+    "http://127.0.0.1:18080/api/subjects/6b23c2ee5ee14af5b3a10cac/tests/",
+    "HTTP/1.1 201 Created",
+    "Content-Type: application/json",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/subjects/6b23c2ee5ee14af5b3a10cac/tests",
+    "HTTP/1.0 0"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/auth/csrf/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "Cache-Control: max-age=0, no-cache, no-store, must-revalidate, private",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "POST",
+    "http://127.0.0.1:18080/api/tests/6b23c2f05ee14af5b3a10caf/submit/",
+    "HTTP/1.1 201 Created",
+    "Content-Type: application/json",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/tests",
+    "HTTP/1.0 0"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/tests/6b23c2f05ee14af5b3a10caf",
+    "HTTP/1.0 0"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/tests/6b23c2f05ee14af5b3a10caf/submit",
+    "HTTP/1.0 0"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/personalaccount",
+    "HTTP/1.1 200 OK",
+    "Content-Type: text/html",
+    "Cache-Control: no-cache",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/index-Du7twxj7.css",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/css",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/index-DDh-bpEi.js",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/javascript",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/PersonalAccount-B0SKaMf9.js",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/javascript",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/PersonalAccount-Dn5KH_6C.css",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/css",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/personalaccount",
+    "HTTP/1.1 200 OK",
+    "Content-Type: text/html",
+    "Cache-Control: no-cache",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/subjects/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Regular-ng8UzQc7.ttf",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: font/ttf",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/index-Du7twxj7.css",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/css",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/index-DDh-bpEi.js",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/javascript",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/PersonalAccount-B0SKaMf9.js",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/javascript",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/PersonalAccount-Dn5KH_6C.css",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/css",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Bold-BxHcMdR2.ttf",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: font/ttf",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Regular-ng8UzQc7.ttf",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: font/ttf",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/subjects/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/exam",
+    "HTTP/1.1 200 OK",
+    "Content-Type: text/html",
+    "Cache-Control: no-cache",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/index-Du7twxj7.css",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/css",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/index-DDh-bpEi.js",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/javascript",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/exam-BgKZCozb.css",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/css",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/exam-BCf6mrOm.js",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/javascript",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/auth/csrf/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "Cache-Control: max-age=0, no-cache, no-store, must-revalidate, private",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Bold-BxHcMdR2.ttf",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: font/ttf",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Regular-ng8UzQc7.ttf",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: font/ttf",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/personalaccount",
+    "HTTP/1.1 200 OK",
+    "Content-Type: text/html",
+    "Cache-Control: no-cache",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/index-Du7twxj7.css",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/css",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/index-DDh-bpEi.js",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/javascript",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/PersonalAccount-Dn5KH_6C.css",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/css",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/PersonalAccount-B0SKaMf9.js",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/javascript",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Bold-BxHcMdR2.ttf",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: font/ttf",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Regular-ng8UzQc7.ttf",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: font/ttf",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/subjects/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/auth/csrf/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "Cache-Control: max-age=0, no-cache, no-store, must-revalidate, private",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "POST",
+    "http://127.0.0.1:18080/api/auth/logout/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: text/html",
+    "Cache-Control: no-cache",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/index-Du7twxj7.css",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/css",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/index-DDh-bpEi.js",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/javascript",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Bold-BxHcMdR2.ttf",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: font/ttf",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Regular-ng8UzQc7.ttf",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: font/ttf",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/auth/csrf/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "Cache-Control: max-age=0, no-cache, no-store, must-revalidate, private",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "POST",
+    "http://127.0.0.1:18080/api/auth/login/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/PersonalAccount-B0SKaMf9.js",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/javascript",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/PersonalAccount-Dn5KH_6C.css",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/css",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Regular-ng8UzQc7.ttf",
+    "HTTP/1.1 304 Not Modified"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Bold-BxHcMdR2.ttf",
+    "HTTP/1.1 304 Not Modified"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/admin",
+    "HTTP/1.1 200 OK",
+    "Content-Type: text/html",
+    "Cache-Control: no-cache",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/index-DDh-bpEi.js",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/javascript",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/index-Du7twxj7.css",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/css",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/AdminPanel-Cu5qe_r4.css",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/css",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/AdminPanel-AMu4-Fvu.js",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: text/javascript",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Regular-ng8UzQc7.ttf",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: font/ttf",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Medium-CJ9e0ol9.ttf",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: font/ttf",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:5173/assets/TinkoffSans-Bold-BxHcMdR2.ttf",
+    "HTTP/1.1 200 OK",
+    "X-Content-Type-Options: nosniff",
+    "X-Frame-Options: DENY",
+    "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+    "Content-Type: font/ttf",
+    "Cache-Control: no-cache"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/audit/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/audit",
+    "HTTP/1.0 0"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/admin/users/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/admin/overview/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/admin",
+    "HTTP/1.0 0"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/admin/overview",
+    "HTTP/1.0 0"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/admin",
+    "HTTP/1.0 0"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/admin/users",
+    "HTTP/1.0 0"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/admin/backup/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "Cache-Control: no-store",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/admin/backup",
+    "HTTP/1.0 0"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/auth/csrf/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "Cache-Control: max-age=0, no-cache, no-store, must-revalidate, private",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "PUT",
+    "http://127.0.0.1:18080/api/admin/users/6b23c2f45ee14af5b3a10cc0/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/admin/users/6b23c2f45ee14af5b3a10cc0",
+    "HTTP/1.0 0"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/auth/csrf/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "Cache-Control: max-age=0, no-cache, no-store, must-revalidate, private",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "PUT",
+    "http://127.0.0.1:18080/api/admin/users/6b23c2f25ee14af5b3a10cb5/",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "X-Content-Type-Options: nosniff",
+    "Referrer-Policy: same-origin",
+    "Server: T-Prepare",
+    "Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+    "X-Frame-Options: DENY"
+  ],
+  [
+    "GET",
+    "http://127.0.0.1:18080/api/admin/users/6b23c2f25ee14af5b3a10cb5",
+    "HTTP/1.0 0"
+  ]
+]

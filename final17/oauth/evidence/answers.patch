@@ -1,0 +1,196 @@
+diff --git a/backend/core/services/documents.py b/backend/core/services/documents.py
+index f5f0373..d17bd5f 100644
+--- a/backend/core/services/documents.py
++++ b/backend/core/services/documents.py
+@@ -14,22 +14,48 @@ def validate_upload(file_obj):
+     return extension
+ 
+ 
++FALLBACK_ANSWERS = (
++    "Нет правильного ответа",
++    "Требуется уточнение",
++    "Все перечисленное неверно",
++    "Недостаточно данных",
++)
++
++
++def distinct_wrong_answers(correct, candidates):
++    """Keep the first three distinct trimmed distractors in input order."""
++    seen = {correct, ""}
++    result = []
++    for raw in candidates:
++        text = str(raw).strip() if raw is not None else ""
++        if text not in seen:
++            seen.add(text)
++            result.append(text)
++            if len(result) == 3:
++                return result
++    # Preserve the original fallback order for partially filled questions.
++    offset = len(result)
++    for text in FALLBACK_ANSWERS[offset:] + FALLBACK_ANSWERS[:offset]:
++        if text not in seen:
++            result.append(text)
++            if len(result) == 3:
++                break
++    return result
++
++
+ def normalize_question(item, index):
+     correct = item.get("correct_answer") or item.get("correctAnswer") or item.get("answer")
+     answers = item.get("answers") or []
+     if not correct and answers:
+         correct = answers[0]
+-    wrong = item.get("wrong_answers") or item.get("wrongAnswers") or []
+-    if not wrong and item.get("options"):
+-        wrong = [option for option in item["options"] if option != correct]
+-    wrong = [str(answer).strip() for answer in wrong if str(answer).strip() and answer != correct]
+-    while len(wrong) < 3:
+-        wrong.append(["Нет правильного ответа", "Требуется уточнение", "Все перечисленное неверно"][len(wrong)])
++    correct = str(correct or "").strip()
++    candidates = item.get("wrong_answers") or item.get("wrongAnswers") or item.get("options") or []
++    wrong = distinct_wrong_answers(correct, candidates)
+     return {
+         "id": item.get("id") or f"q-{index + 1}",
+         "question": str(item.get("question") or item.get("title") or f"Вопрос {index + 1}").strip(),
+-        "correct_answer": str(correct or "").strip(),
+-        "wrong_answers": wrong[:3],
++        "correct_answer": correct,
++        "wrong_answers": wrong,
+         "tags": item.get("tags") or [],
+     }
+ 
+diff --git a/backend/core/services/generation.py b/backend/core/services/generation.py
+index 358e895..dba583c 100644
+--- a/backend/core/services/generation.py
++++ b/backend/core/services/generation.py
+@@ -2,6 +2,8 @@ import json
+ 
+ from django.conf import settings
+ 
++from core.services.documents import distinct_wrong_answers
++
+ 
+ def generate_answers(question):
+     if not settings.OPENAI_API_KEY: 
+@@ -24,6 +26,8 @@ def generate_answers(question):
+     except json.JSONDecodeError:
+         return question
+ 
+-    question["correct_answer"] = data.get("correct_answer") or question["correct_answer"]
+-    question["wrong_answers"] = (data.get("wrong_answers") or question["wrong_answers"])[:3]
++    correct = str(data.get("correct_answer") or "").strip() or question["correct_answer"]
++    candidates = data.get("wrong_answers") or question["wrong_answers"]
++    question["correct_answer"] = correct
++    question["wrong_answers"] = distinct_wrong_answers(correct, candidates)
+     return question
+diff --git a/backend/core/views.py b/backend/core/views.py
+index 4b32c3c..3c12a21 100644
+--- a/backend/core/views.py
++++ b/backend/core/views.py
+@@ -315,7 +315,7 @@ def create_test(request, subject_id):
+         subject = None
+     if not subject or not can_access_subject(user, subject):
+         return response({"message": "Блок вопросов не найден."}, 404)
+-    questions = subject.get("questions", [])
++    questions = normalize_questions(subject.get("questions", []))
+     selected = shuffled_copy(questions, 10)
+     prepared = []
+     for question in selected:
+diff --git a/backend/tests/test_edges.py b/backend/tests/test_edges.py
+index facb871..5d5f939 100644
+--- a/backend/tests/test_edges.py
++++ b/backend/tests/test_edges.py
+@@ -57,14 +57,13 @@ def test_real_pdf_with_text():
+     assert [q['question'] for q in questions] == ['HTTP?']
+ 
+ 
+-def test_normalization_items_trim_truncate_and_characterize_duplicates():
++def test_normalization_items_trim_truncate_and_remove_duplicates():
+     q = {'title': ' Q ', 'answer': 'yes', 'wrong_answers': ['yes', ' a ', 'b', 'c', 'd']}
+     normalized = documents.normalize_questions([q])[0]
+     assert normalized['wrong_answers'] == ['a', 'b', 'c']
+     assert documents.normalize_questions({'items': [q]}) == []
+-    # Existing implementation compares before trimming and does not deduplicate.
+     q['wrong_answers'] = [' yes ', 'a', 'a']
+-    assert documents.normalize_questions([q])[0]['wrong_answers'] == ['yes', 'a', 'a']
++    assert documents.normalize_questions([q])[0]['wrong_answers'] == ['a', 'Требуется уточнение', 'Все перечисленное неверно']
+     assert documents.normalize_questions([{'answer': 'yes'}])[0]['question'] == 'Вопрос 1'
+ 
+ 
+@@ -93,10 +92,12 @@ def test_generation_without_key(settings):
+ 
+ 
+ @pytest.mark.parametrize('wrong', [['only'], ['same', 'same', 'same'], ['Нет правильного ответа']])
+-def test_generator_accepts_incomplete_duplicates_placeholders(settings, monkeypatch, wrong):
++def test_generator_normalizes_incomplete_duplicates_placeholders(settings, monkeypatch, wrong):
+     settings.OPENAI_API_KEY = 'test-only'
+     fake_ai(monkeypatch, json.dumps({'correct_answer': 'new', 'wrong_answers': wrong}))
+-    assert generation.generate_answers(dict(QUESTIONS[0]))['wrong_answers'] == wrong
++    options = generation.generate_answers(dict(QUESTIONS[0]))['wrong_answers']
++    assert len(set(options)) == len(options) == 3
++    assert options[0] == wrong[0] and 'new' not in options
+ 
+ 
+ def test_generation_service_error(settings, monkeypatch):
+@@ -351,3 +352,34 @@ def test_response_headers(client, method, path):
+     assert response["X-Frame-Options"] == "DENY"
+     assert response["X-Content-Type-Options"] == "nosniff"
+     assert "frame-ancestors 'none'" in response["Content-Security-Policy"]
++
++
++def test_unique_import_edit_legacy_and_score(accounts, mongo_db):
++    api = accounts["student"][1]
++    item = {"question": "Q?", "correct_answer": " yes ", "wrong_answers": [" yes", " no ", "no"]}
++    upload = SimpleUploadedFile("test.json", json.dumps([item]).encode())
++    response = api.client.post("/api/subjects/", {"name": "Unique", "file": upload}, **api.headers)
++    assert response.status_code == 201
++    block = response.json()["subject"]
++    sid = block["_id"]
++    normalized = block["questions"][0]
++    assert normalized["correct_answer"] == "yes"
++    assert normalized["wrong_answers"][0] == "no"
++    assert len(set(normalized["wrong_answers"] + ["yes"])) == 4
++    item["wrong_answers"] = ["yes ", " no", "no", " b", "c "]
++    path = f"/subjects/{sid}/"
++    assert api.send("put", path, {"questions": [item]}).status_code == 200
++    stored = api.get(path).json()["subject"]["questions"][0]
++    assert stored["wrong_answers"] == ["no", "b", "c"]
++    mongo_db.subjects.update_one({"_id": ObjectId(sid)}, {"$set": {"questions": [item]}})
++    test = create_test(api, sid)
++    question, = test["questions"]
++    assert set(question) == {"question", "id", "options"}
++    assert sorted(question["options"]) == ["b", "c", "no", "yes"]
++    choice = question["options"].index("yes")
++    answers = {"0": question["options"][choice]}
++    result = api.send("post", f"/tests/{test['_id']}/submit/", {"answers": answers})
++    assert result.status_code == 201
++    record = mongo_db.results.find_one({"_id": ObjectId(result.json()["result"]["_id"])})
++    assert record["correct_count"] == record["total"] == 1
++    assert record["answers"] == answers
+diff --git a/backend/tests/test_units.py b/backend/tests/test_units.py
+index bc8d7a3..ef81e3e 100644
+--- a/backend/tests/test_units.py
++++ b/backend/tests/test_units.py
+@@ -147,3 +147,22 @@ def test_shuffled_copy_never_mutates_source(monkeypatch):
+     assert views.shuffled_copy(original) == ["C", "A", "B"]
+     assert views.shuffled_copy([]) == []
+     assert original == ["A", "B", "C"]
++
++
++@pytest.mark.parametrize("candidates", [
++    [" yes ", "a", " a", " b ", "a", "c", "d"],
++    ["a", "a", "b", "yes", "c"],
++    ["a ", None, "", " b", "c "],
++])
++def test_unique_options_before_truncation(candidates):
++    item = {"answer": " yes ", "options": candidates}
++    result = documents.normalize_question(item, 0)
++    assert result["correct_answer"] == "yes"
++    assert result["wrong_answers"] == ["a", "b", "c"]
++    assert documents.normalize_question(result, 0) == result
++
++
++@pytest.mark.parametrize("correct", documents.FALLBACK_ANSWERS)
++def test_minimal_options_avoid_fallback_collisions(correct):
++    result = documents.normalize_question({"answer": correct}, 0)
++    assert len({correct, *result["wrong_answers"]}) == 4

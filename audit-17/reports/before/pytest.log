@@ -1,0 +1,42 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+django: version: 5.2.20, settings: tprepare_backend.test_settings (from ini)
+rootdir: /Users/sonic_fsw/T-Prepare-1/audit-17/src/backend
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.14.10, cov-7.1.0, anyio-4.16.0, django-4.14.0
+collected 101 items
+
+tests/test_api.py ..                                                     [  1%]
+tests/test_edges.py .                                                    [  2%]
+tests/test_api.py ..................                                     [ 20%]
+tests/test_edges.py .................................................... [ 72%]
+.........                                                                [ 81%]
+tests/test_units.py ...................                                  [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.12.3-final-0 _______________
+
+Name                                       Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------------
+core/__init__.py                               0      0      0      0   100%
+core/apps.py                                   4      0      0      0   100%
+core/management/__init__.py                    0      0      0      0   100%
+core/management/commands/__init__.py           0      0      0      0   100%
+core/management/commands/backup_mongo.py      16      0      0      0   100%
+core/repositories/__init__.py                  0      0      0      0   100%
+core/repositories/mongo.py                    27      0      8      0   100%
+core/security/__init__.py                      0      0      0      0   100%
+core/security/middleware.py                   28      0      4      0   100%
+core/services/__init__.py                      0      0      0      0   100%
+core/services/audit.py                         9      0      2      0   100%
+core/services/auth.py                        118      1     36      2    98%   117->126, 144
+core/services/documents.py                    52      0     22      0   100%
+core/services/export.py                        4      0      0      0   100%
+core/services/generation.py                   16      0      2      0   100%
+core/views.py                                366      9     98     12    95%   39, 124->129, 150, 164, 227, 263, 272->274, 305, 337, 352, 396, 477->479
+--------------------------------------------------------------------------------------
+TOTAL                                        640     10    172     14    97%
+Coverage XML written to file coverage.xml
+Required test coverage of 80.0% reached. Total coverage: 97.04%
+============================= 101 passed in 14.94s =============================

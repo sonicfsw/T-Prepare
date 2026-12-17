@@ -1,0 +1,41 @@
+{
+  "original": {
+    "codes": [
+      200,
+      401,
+      201,
+      200,
+      201
+    ],
+    "result": "1/2",
+    "percent": 50,
+    "attempts": 1,
+    "log": "original/smoke.log"
+  },
+  "standard": {
+    "codes": [
+      200,
+      401,
+      201,
+      200,
+      201
+    ],
+    "result": "1/2",
+    "percent": 50,
+    "attempts": 1,
+    "log": "standard/smoke.log"
+  },
+  "transformed": {
+    "codes": [
+      200,
+      401,
+      201,
+      200,
+      201
+    ],
+    "result": "1/2",
+    "percent": 50,
+    "attempts": 1,
+    "log": "transformed/smoke.log"
+  }
+}

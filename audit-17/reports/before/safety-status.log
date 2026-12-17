@@ -1,0 +1,3 @@
+[2026-12-17 12:48:17]: Safety 3.8.1
+Safety is not authenticated. Please run 'safety auth login' to log in or 'safety
+auth enroll' to enroll via MDM.

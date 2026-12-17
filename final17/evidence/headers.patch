@@ -1,0 +1,77 @@
+diff --git a/backend/tests/test_api.py b/backend/tests/test_api.py
+index e1172d3..e424901 100644
+--- a/backend/tests/test_api.py
++++ b/backend/tests/test_api.py
+@@ -276,6 +276,7 @@ def test_csrf_cookie_header_and_origin():
+     data = {"username": "Student", "email": "csrf@example.org", "password": PASSWORD}
+     assert browser.post(endpoint, data, content_type="application/json").status_code == 403
+     ticket = browser.get("/api/auth/csrf/")
++    assert ticket.cookies["csrftoken"]["httponly"]
+     assert "no-store" in ticket["Cache-Control"]
+     headers = {"HTTP_X_CSRFTOKEN": ticket.json()["token"], "content_type": "application/json"}
+     assert browser.post(endpoint, data, HTTP_ORIGIN="https://invalid.example", **headers).status_code == 403
+diff --git a/backend/tprepare_backend/settings.py b/backend/tprepare_backend/settings.py
+index 08a404a..c70a1c6 100644
+--- a/backend/tprepare_backend/settings.py
++++ b/backend/tprepare_backend/settings.py
+@@ -113,6 +113,7 @@ SOCIALACCOUNT_PROVIDERS = {
+ 
+ SESSION_COOKIE_SECURE = not DEBUG
+ CSRF_COOKIE_SECURE = not DEBUG
++CSRF_COOKIE_HTTPONLY = True
+ SECURE_SSL_REDIRECT = os.getenv("SECURE_SSL_REDIRECT", "false").lower() == "true"
+ SECURE_HSTS_SECONDS = int(os.getenv("SECURE_HSTS_SECONDS", "0" if DEBUG else "31536000"))
+ SECURE_HSTS_INCLUDE_SUBDOMAINS = not DEBUG
+diff --git a/vue-project/check-preview.mjs b/vue-project/check-preview.mjs
+index 3c80408..68186f3 100644
+--- a/vue-project/check-preview.mjs
++++ b/vue-project/check-preview.mjs
+@@ -10,7 +10,11 @@ try {
+     assert.match(res.headers.get('content-type'), mime)
+     assert.equal(res.headers.get('x-content-type-options'), 'nosniff')
+     assert.equal(res.headers.get('x-frame-options'), 'DENY')
+-    assert.match(res.headers.get('content-security-policy'), /frame-ancestors 'none'/)
++    const policy = res.headers.get('content-security-policy')
++    assert.match(policy, /frame-ancestors 'none'/)
++    assert.match(policy, /form-action 'self'/)
++    assert.match(policy, /style-src 'self';/)
++    assert.doesNotMatch(policy, /unsafe-inline/)
+     console.log(path, res.headers.get('content-type'), 'OK')
+     return res.text()
+   }
+diff --git a/vue-project/netlify.toml b/vue-project/netlify.toml
+index f26175c..f7d8fd3 100644
+--- a/vue-project/netlify.toml
++++ b/vue-project/netlify.toml
+@@ -9,4 +9,4 @@
+   [headers.values]
+     X-Frame-Options = "DENY"
+     X-Content-Type-Options = "nosniff"
+-    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self'"
++    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self'"
+diff --git a/vue-project/src/components/UploadPopUp.vue b/vue-project/src/components/UploadPopUp.vue
+index fad9c65..6b7d53c 100644
+--- a/vue-project/src/components/UploadPopUp.vue
++++ b/vue-project/src/components/UploadPopUp.vue
+@@ -6,7 +6,7 @@
+           Введите название блока вопросов:
+           <input v-model="subjectName" type="text" class="upload__input" placeholder="Программирование" />
+           <div class="upload__image">
+-            <input type="file" @change="handleFileUpload" id="fileInput" style="display:none" accept=".json,.txt,.doc,.docx,.pdf" />
++            <input type="file" @change="handleFileUpload" id="fileInput" hidden accept=".json,.txt,.doc,.docx,.pdf" />
+             <img class="upload__image1 image" src="@/assets/upload.png" alt="Загрузить файлы" @click="triggerFileInput" />
+             <img class="upload__image2 image" src="@/assets/upload2.png" alt="Загрузить файлы" />
+           </div>
+diff --git a/vue-project/vite.config.js b/vue-project/vite.config.js
+index 997e1b2..e1a0161 100644
+--- a/vue-project/vite.config.js
++++ b/vue-project/vite.config.js
+@@ -13,7 +13,7 @@ export default defineConfig(({ mode }) => {
+       headers: {
+         'X-Content-Type-Options': 'nosniff',
+         'X-Frame-Options': 'DENY',
+-        'Content-Security-Policy': `default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' ${origin}`,
++        'Content-Security-Policy': `default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' ${origin}`,
+       },
+     },
+     plugins: [

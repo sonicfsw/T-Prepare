@@ -1,0 +1,23 @@
+{
+  "version": {
+    "version": "2.17.1"
+  },
+  "mode": {
+    "mode": "safe"
+  },
+  "scope": "http://127\\.0\\.0\\.1:(?:5173|18080)/.*",
+  "sites": [
+    "http://127.0.0.1:18080",
+    "http://127.0.0.1:5173"
+  ],
+  "proxy": "http://127.0.0.1:18090/",
+  "recordsToScan": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "messages": 149,
+  "sha": "47f4ad96c1ab75ead1d229130d34ead428b383e5",
+  "automated": true
+}

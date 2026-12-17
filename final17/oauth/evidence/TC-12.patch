@@ -1,0 +1,14 @@
+--- a/backend/tests/test_api.py
++++ b/backend/tests/test_api.py
+@@ -113,6 +113,11 @@
+     created = API(client).get("/auth/social/session/")
+     assert created.status_code == 200, created.content
+     user = created.json()["user"]
++    profile = API(client, created.json()["token"]).get("/auth/me/")
++    assert profile.status_code == 200
++    assert profile.json()["user"]["id"] == user["id"]
++    assert profile.json()["user"]["email"] == user["email"]
++    assert profile.json()["user"]["auth_provider"] == "google"
+     assert user["email"] == "oauth@example.com"
+     assert user["role"] == "admin"
+     assert API(client).get("/auth/social/session/").json()["user"]["id"] == user["id"]

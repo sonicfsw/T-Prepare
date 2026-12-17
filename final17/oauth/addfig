@@ -1,0 +1,10 @@
+replace(670,'Снимки терминала и документации API')
+ps[111].runs[0].text=ps[111].runs[0].text.replace('Полноразмерные снимки терминала','Снимки терминала и документации API')
+p=d.add_paragraph('Swagger UI показывает 25 операций на 22 маршрутах Django. Для TC-12 приведены варианты ответа сервера при запросе профиля. Значения в примерах сформированы по схеме OpenAPI.',style='Normal')
+p.paragraph_format.page_break_before=True
+for img,cap,w in [('swagger','Рисунок Б.4 – Операции T-Prepare в Swagger UI',15),('swagger-profile','Рисунок Б.5 – Схема ответов GET /api/auth/me/ в Swagger UI',13.3)]:
+ p=d.add_paragraph(style='Figure')
+ p.add_run().add_picture('evidence/'+img+'.png',width=Cm(w))
+ p.paragraph_format.keep_with_next=True
+ q=d.add_paragraph(cap,style='Caption')
+ q.paragraph_format.keep_with_next=False

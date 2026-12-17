@@ -1,0 +1,123 @@
+{
+  "total": 2,
+  "p": 1,
+  "ps": 100,
+  "paging": {
+    "pageIndex": 1,
+    "pageSize": 100,
+    "total": 2
+  },
+  "effortTotal": 20,
+  "issues": [
+    {
+      "key": "c65fb7f7-4264-44d4-99ed-6287f729bb09",
+      "rule": "python:S2245",
+      "severity": "MAJOR",
+      "component": "t-prepare:backend/core/views.py",
+      "project": "t-prepare",
+      "line": 310,
+      "hash": "cc7cd02067c0d73117dae00ccd0a8590",
+      "textRange": {
+        "startLine": 310,
+        "endLine": 310,
+        "startOffset": 15,
+        "endOffset": 61
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Make sure that using this pseudorandom number generator is safe here.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "cryptography",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-12-17T05:53:23+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "e61219b7-29d8-4c3a-a88a-eac1abc82d53",
+      "rule": "python:S2245",
+      "severity": "MAJOR",
+      "component": "t-prepare:backend/core/views.py",
+      "project": "t-prepare",
+      "line": 314,
+      "hash": "788a9bcd9ff22f16c050d0487a981f52",
+      "textRange": {
+        "startLine": 314,
+        "endLine": 314,
+        "startOffset": 8,
+        "endOffset": 28
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Make sure that using this pseudorandom number generator is safe here.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "cryptography",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-12-17T05:53:23+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    }
+  ],
+  "components": [
+    {
+      "key": "t-prepare:backend/core/views.py",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "views.py",
+      "longName": "backend/core/views.py",
+      "path": "backend/core/views.py"
+    },
+    {
+      "key": "t-prepare",
+      "enabled": true,
+      "qualifier": "TRK",
+      "name": "T-Prepare",
+      "longName": "T-Prepare"
+    }
+  ],
+  "facets": []
+}

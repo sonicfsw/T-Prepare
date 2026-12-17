@@ -1,0 +1,13 @@
+db version v7.0.40
+Build Info: {
+    "version": "7.0.40",
+    "gitVersion": "37741b538c02da076d1e34d66113ac0230d4523a",
+    "openSSLVersion": "OpenSSL 3.0.2 15 Mar 2022",
+    "modules": [],
+    "allocator": "tcmalloc",
+    "environment": {
+        "distmod": "ubuntu2204",
+        "distarch": "aarch64",
+        "target_arch": "aarch64"
+    }
+}
