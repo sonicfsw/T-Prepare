@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="45" failures="0" errors="0" time="0.333172584">
+    <testsuite name="tests/components.spec.js" timestamp="2026-11-27T06:50:29.257Z" hostname="sonicfsw.local" tests="14" failures="0" errors="0" skipped="0" time="0.278568833">
+        <testcase classname="tests/components.spec.js" name="upload UI &gt; emits actual server payload" time="0.0748795">
+        </testcase>
+        <testcase classname="tests/components.spec.js" name="upload UI &gt; emits actual self-check payload" time="0.053970125">
+        </testcase>
+        <testcase classname="tests/components.spec.js" name="upload UI &gt; handles missing inputs, TXT, malformed JSON and unsupported files" time="0.105729">
+        </testcase>
+        <testcase classname="tests/components.spec.js" name="editor UI &gt; saves edited text and keeps original props and options intact" time="0.005035125">
+        </testcase>
+        <testcase classname="tests/components.spec.js" name="editor UI &gt; closing discards local edits and starting test does not save them" time="0.004688583">
+        </testcase>
+        <testcase classname="tests/components.spec.js" name="editor UI &gt; share opens a generic account link and closes" time="0.003737625">
+        </testcase>
+        <testcase classname="tests/components.spec.js" name="exam UI &gt; selects only one answer, submits and returns to account" time="0.004448167">
+        </testcase>
+        <testcase classname="tests/components.spec.js" name="exam UI &gt; reopening creates a new test with no selected answers" time="0.002876375">
+        </testcase>
+        <testcase classname="tests/components.spec.js" name="exam UI &gt; displays result-save failure and characterizes hidden load error" time="0.002567083">
+        </testcase>
+        <testcase classname="tests/components.spec.js" name="account integration &gt; persists editor through API and handles failed save" time="0.008383542">
+        </testcase>
+        <testcase classname="tests/components.spec.js" name="account integration &gt; filters student subjects, allows admin all, creates and deletes" time="0.005188">
+        </testcase>
+        <testcase classname="tests/components.spec.js" name="account integration &gt; reports load/create/delete errors" time="0.001665">
+        </testcase>
+        <testcase classname="tests/components.spec.js" name="OAuth callback success/error=false" time="0.00145075">
+        </testcase>
+        <testcase classname="tests/components.spec.js" name="OAuth callback success/error=true" time="0.003102">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/router.spec.js" timestamp="2026-11-27T06:50:29.258Z" hostname="sonicfsw.local" tests="7" failures="0" errors="0" skipped="0" time="0.043696584">
+        <testcase classname="tests/router.spec.js" name="route role=null path=/personalaccount" time="0.0030455">
+            <system-out>
+[audit] access.denied { path: &apos;/personalaccount&apos; }
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/router.spec.js" name="route role=null path=/exam" time="0.000253375">
+            <system-out>
+[audit] access.denied { path: &apos;/exam&apos; }
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/router.spec.js" name="route role=null path=/admin" time="0.000194292">
+            <system-out>
+[audit] access.denied { path: &apos;/admin&apos; }
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/router.spec.js" name="route role=student path=/admin" time="0.016424959">
+            <system-out>
+[audit] access.denied_admin_page { path: &apos;/admin&apos; }
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/router.spec.js" name="route role=student path=/exam" time="0.001806917">
+        </testcase>
+        <testcase classname="tests/router.spec.js" name="route role=admin path=/admin" time="0.012148166">
+        </testcase>
+        <testcase classname="tests/router.spec.js" name="route role=null path=/contacts" time="0.009152417">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/security.spec.js" timestamp="2026-11-27T06:50:29.259Z" hostname="sonicfsw.local" tests="24" failures="0" errors="0" skipped="0" time="0.010907167">
+        <testcase classname="tests/security.spec.js" name="normalization supports aliases, trims fields and rejects incomplete questions" time="0.001366125">
+        </testcase>
+        <testcase classname="tests/security.spec.js" name="login saves session and sends normalized bearer header on next request" time="0.003618375">
+        </testcase>
+        <testcase classname="tests/security.spec.js" name="401 clears session while 403 retains it" time="0.00052425">
+        </testcase>
+        <testcase classname="tests/security.spec.js" name="logout clears the browser session even when network fails" time="0.00017175">
+        </testcase>
+        <testcase classname="tests/security.spec.js" name="Google session bridge sends cookies, stores token and handles malformed errors" time="0.000406125">
+        </testcase>
+        <testcase classname="tests/security.spec.js" name="file upload uses multipart and lets fetch set the boundary" time="0.000440417">
+        </testcase>
+        <testcase classname="tests/security.spec.js" name="POST /auth/register/ sends the expected request and returns usable data" time="0.000215833">
+        </testcase>
+        <testcase classname="tests/security.spec.js" name="PUT /auth/profile/ sends the expected request and returns usable data" time="0.000163083">
+        </testcase>
+        <testcase classname="tests/security.spec.js" name="POST /auth/change-password/ sends the expected request and returns usable data" time="0.000124084">
+        </testcase>
+        <testcase classname="tests/security.spec.js" name="POST /subjects/ sends the expected request and returns usable data" time="0.000109708">
+        </testcase>
+        <testcase classname="tests/security.spec.js" name="GET /subjects/s1/ sends the expected request and returns usable data" time="0.000105167">
+        </testcase>
+        <testcase classname="tests/security.spec.js" name="PUT /subjects/s1/ sends the expected request and returns usable data" time="0.000117667">
+        </testcase>
+        <testcase classname="tests/security.spec.js" name="DELETE /subjects/s1/ sends the expected request and returns usable data" time="0.000101333">
+        </testcase>
+        <testcase classname="tests/security.spec.js" name="GET /subjects/s1/stats/ sends the expected request and returns usable data" time="0.000120875">
+        </testcase>
+        <testcase classname="tests/security.spec.js" name="POST /subjects/s1/tests/ sends the expected request and returns usable data" time="0.000138125">
+        </testcase>
+        <testcase classname="tests/security.spec.js" name="GET /tests/t1/ sends the expected request and returns usable data" time="0.00012825">
+        </testcase>
+        <testcase classname="tests/security.spec.js" name="POST /tests/t1/submit/ sends the expected request and returns usable data" time="0.000123875">
+        </testcase>
+        <testcase classname="tests/security.spec.js" name="GET /results/r1/ sends the expected request and returns usable data" time="0.000236083">
+        </testcase>
+        <testcase classname="tests/security.spec.js" name="GET /admin/backup/ sends the expected request and returns usable data" time="0.000558833">
+        </testcase>
+        <testcase classname="tests/security.spec.js" name="PUT /admin/users/u1/ sends the expected request and returns usable data" time="0.000353625">
+        </testcase>
+        <testcase classname="tests/security.spec.js" name="admin overview, users, audit and result lists translate API collections" time="0.000329834">
+        </testcase>
+        <testcase classname="tests/security.spec.js" name="registration sends full payload and admin role is not dropped" time="0.000265917">
+        </testcase>
+        <testcase classname="tests/security.spec.js" name="list contracts use GET, empty responses fall back and OAuth errors propagate" time="0.000498917">
+        </testcase>
+        <testcase classname="tests/security.spec.js" name="questions object, blank and fallback fields retain current semantics" time="0.000091208">
+        </testcase>
+    </testsuite>
+</testsuites>

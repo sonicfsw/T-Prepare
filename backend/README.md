@@ -36,6 +36,20 @@ GOOGLE_OAUTH_CLIENT_SECRET=...
 http://localhost:8000/accounts/google/login/callback/
 ```
 
+## Статический анализ Python
+
+Команды для локального запуска из корня репозитория:
+
+```bash
+backend/.venv/bin/python -m pip install -r backend/requirements-bandit.txt
+backend/.venv/bin/python -m bandit -r backend/core backend/tprepare_backend backend/manage.py \
+  -x backend/tprepare_backend/test_settings.py -f json -o /tmp/tprepare-bandit.json
+```
+
+GitHub Actions запускает Bandit при push и pull request. Полный JSON-отчёт
+доступен в артефакте `bandit-report`. Проверка падает при находках с уровнем
+`MEDIUM` или `HIGH`. Находки уровня `LOW` видны в отчёте.
+
 ## API
 
 - `POST /api/auth/register/` - регистрация пользователя.
