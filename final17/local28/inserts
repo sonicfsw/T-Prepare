@@ -1,0 +1,53 @@
+replace(393,'17 декабря на ревизии 47f4ad9 проведён автоматизированный прогон в Chrome и через REST API с отдельной тестовой базой. Фактические результаты и статусы приведены в таблицах и протоколе.')
+replace(399,'TC-28 проверен локально по HTTP на 127.0.0.1 с портами 5173 для клиента и 18080 для API. В TC-29 сопоставлены обычная и обфусцированная сборки Vue с одной версией сервера.')
+replace(619,'На трёх конфигурациях пройдены TC-01–TC-11 и TC-13–TC-28. В TC-21 результат проверен на экране, история — через API. TC-28 относится к локальному HTTP. В TC-29 обе сборки показали один верный ответ из двух и сохранили одну попытку. Проверки выполнены автоматически в Chrome 159 через Playwright и REST API.')
+replace(625,'Осталось проверить реальный вход Google OAuth по TC-12 на развёрнутой версии и провести отдельную ручную приёмку в Chrome.',True)
+facts="""201, профиль доступен, пароля в ответе нет.
+400, в базе один аккаунт.
+401 без данных профиля.
+Два сеанса Chrome. После выхода ответы 401 и 200.
+Старые токены и пароль дали 401, новый вход — 200.
+Вход и профиль вернули 401.
+Нужны стенд и тестовый аккаунт Google.
+Через форму 201, без токена 403. Лишних записей нет.
+CSV отклонён, показана ошибка. Остался один блок.
+400, число блоков прежнее.
+201, прочитаны два вопроса с шаблонными ответами.
+404 без данных блока.
+404, исходные вопросы сохранены.
+Только id, question и options без ключа ответа.
+Остались a, b, c в исходном порядке.
+На экране 1 из 2. В истории API одна попытка, 50 %.
+Видны счётчики и события журнала.
+403 без списка пользователей.
+Роль admin, список доступен после входа.
+Оба события связаны с нужным студентом.
+Пять наборов данных без пароля и версии токена.
+При имитации 503 видна ошибка, кнопка отключена.
+Локально 7 ответов 200. MIME, CSP, DENY и nosniff верны. Версии нет.
+Коды совпали. В обеих сборках одна попытка, 1 из 2 и 50 %.""".splitlines()
+from docx.shared import RGBColor
+for table in d.tables[28:31]:
+ table.add_column(Cm(4.3))
+ table.autofit=False
+ widths=[1.5,3.45,7.25,4.3]
+ for col,w in zip(table.columns,widths):col.width=Cm(w)
+ for n,row in enumerate(table.rows):
+  if n:k=int(row.cells[0].text[-2:])
+  for j,(c,w) in enumerate(zip(row.cells,widths)):
+   c.width=Cm(w)
+   p=c.paragraphs[0]
+   p.paragraph_format.line_spacing=1.0
+   p.paragraph_format.space_before=p.paragraph_format.space_after=Pt(0)
+   p.paragraph_format.first_line_indent=Cm(0)
+   p.alignment=0
+   if j==3:
+    p.clear()
+    if not n:p.add_run('Статус и факт').bold=True
+    else:
+     r=p.add_run('Ожидает' if k==12 else 'Пройден · авто')
+     r.bold=True
+     if k==12:r.font.highlight_color=WD_COLOR_INDEX.YELLOW
+     else:r.font.color.rgb=RGBColor.from_string('145B49')
+     p.add_run('\n'+facts[k-6])
+   for r in p.runs:r.font.name='Times New Roman';r.font.size=Pt(9.5)

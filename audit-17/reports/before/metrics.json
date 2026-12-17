@@ -1,0 +1,43 @@
+{
+  "component": {
+    "key": "t-prepare",
+    "name": "T-Prepare",
+    "qualifier": "TRK",
+    "measures": [
+      {
+        "metric": "coverage",
+        "value": "58.3",
+        "bestValue": false
+      },
+      {
+        "metric": "bugs",
+        "value": "8",
+        "bestValue": false
+      },
+      {
+        "metric": "code_smells",
+        "value": "2",
+        "bestValue": false
+      },
+      {
+        "metric": "duplicated_lines_density",
+        "value": "0.0",
+        "bestValue": true
+      },
+      {
+        "metric": "ncloc",
+        "value": "4548"
+      },
+      {
+        "metric": "vulnerabilities",
+        "value": "22",
+        "bestValue": false
+      },
+      {
+        "metric": "security_hotspots",
+        "value": "0",
+        "bestValue": true
+      }
+    ]
+  }
+}

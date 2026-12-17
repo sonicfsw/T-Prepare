@@ -1,0 +1,34 @@
+159.0.8154.60 [ 'final', 'normal' ]
+GET /auth/csrf/ 200
+POST /auth/login/ 200
+GET /subjects/ 200
+TC-01 OK
+GET /auth/csrf/ 200
+POST /auth/logout/ 200
+GET /auth/csrf/ 200
+POST /auth/login/ 401
+TC-02 OK
+GET /auth/csrf/ 200
+POST /auth/login/ 200
+GET /subjects/ 200
+GET /auth/csrf/ 200
+POST /subjects/ 201
+TC-03 OK
+GET /auth/csrf/ 200
+PUT /subjects/6b23bb9f0b7709f966518559/ 200
+GET /subjects/ 200
+TC-04 OK
+GET /auth/csrf/ 200
+POST /subjects/6b23bb9f0b7709f966518559/tests/ 201
+GET /auth/csrf/ 200
+POST /tests/6b23bba00b7709f96651855c/submit/ 201
+TC-05 OK 1 50
+GET /auth/csrf/ 200
+POST /auth/logout/ 200
+GET /auth/csrf/ 200
+POST /auth/login/ 200
+GET /audit/ 200
+GET /admin/users/ 200
+GET /admin/overview/ 200
+GET /admin/backup/ 200
+Admin OK

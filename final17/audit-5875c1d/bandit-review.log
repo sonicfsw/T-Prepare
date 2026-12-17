@@ -1,0 +1,6 @@
+Bandit 1.9.4 · B105 · 3 Low · 0 Medium · 0 High
+Область — backend/core, backend/tprepare_backend без test_settings.py, backend/manage.py и docs/api/check.py.
+1. backend/core/services/auth.py, 14. TOKEN_SALT задаёт публичную метку для подписи. Значение не является ключом подписи.
+2. backend/core/services/auth.py, 141. Оператор $inc увеличивает версию токена на 1 при смене пароля. Это счётчик.
+3. backend/tprepare_backend/settings.py, 11. Литерал служит для проверки значения ключа разработки. При DEBUG=false и ключе по умолчанию Django прекращает запуск. Оставлять отладочный режим на внешнем сервере нельзя.
+По этим трём срабатываниям утечки рабочих ключей не подтверждены. Правила не подавлялись.

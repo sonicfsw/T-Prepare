@@ -1,0 +1,533 @@
+diff --git a/backend/core/security/middleware.py b/backend/core/security/middleware.py
+--- a/backend/core/security/middleware.py
++++ b/backend/core/security/middleware.py
+@@ -35,7 +35,7 @@
+         if origin in settings.FRONTEND_ORIGINS:
+             response["Access-Control-Allow-Origin"] = origin
+             response["Vary"] = "Origin"
+-            response["Access-Control-Allow-Headers"] = "Authorization, Content-Type"
++            response["Access-Control-Allow-Headers"] = "Authorization, Content-Type, X-CSRFToken"
+             response["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE, OPTIONS"
+             response["Access-Control-Allow-Credentials"] = "true"
+         return response
+diff --git a/backend/core/views.py b/backend/core/views.py
+--- a/backend/core/views.py
++++ b/backend/core/views.py
+@@ -1,10 +1,11 @@
+ import json
+-from random import sample, shuffle
++from secrets import randbelow
+ 
+ from bson.errors import InvalidId
+ from django.contrib.auth import logout as django_logout
+ from django.http import JsonResponse
+-from django.views.decorators.csrf import csrf_exempt
++from django.middleware.csrf import get_token
++from django.views.decorators.cache import never_cache
+ from django.views.decorators.http import require_http_methods
+ 
+ from core.services.export import export_users
+@@ -79,12 +80,17 @@
+     return user.get("role") == "admin" or item.get("owner_id") == str(user["_id"])
+ 
+ 
++@never_cache
++@require_http_methods(["GET"])
++def csrf_token(request):
++    return response({"token": get_token(request)})
++
++
+ @require_http_methods(["GET"])
+ def health(request):
+     return response({"status": "ok"})
+ 
+ 
+-@csrf_exempt
+ @require_http_methods(["POST"])
+ def register(request):
+     try:
+@@ -96,7 +102,6 @@
+         return response({"message": str(exc)}, 400)
+ 
+ 
+-@csrf_exempt
+ @require_http_methods(["POST"])
+ def login(request):
+     try:
+@@ -107,7 +112,6 @@
+         return response({"message": str(exc)}, 401)
+ 
+ 
+-@csrf_exempt
+ @require_http_methods(["GET"])
+ def me(request):
+     user, error = require_user(request)
+@@ -116,7 +120,6 @@
+     return response({"user": public_user(user)})
+ 
+ 
+-@csrf_exempt
+ @require_http_methods(["POST"])
+ def logout(request):
+     ensure_mongo_indexes()
+@@ -129,7 +132,6 @@
+     return response({"status": "ok"})
+ 
+ 
+-@csrf_exempt
+ @require_http_methods(["GET"])
+ def social_session(request):
+     ensure_mongo_indexes()
+@@ -142,7 +144,6 @@
+         return response({"message": str(exc)}, 400)
+ 
+ 
+-@csrf_exempt
+ @require_http_methods(["PUT"])
+ def profile(request):
+     user, error = require_user(request)
+@@ -156,7 +157,6 @@
+         return response({"message": str(exc)}, 400)
+ 
+ 
+-@csrf_exempt
+ @require_http_methods(["POST"])
+ def change_password(request):
+     user, error = require_user(request)
+@@ -170,7 +170,6 @@
+         return response({"message": str(exc)}, 400)
+ 
+ 
+-@csrf_exempt
+ @require_http_methods(["GET", "POST"])
+ def subjects(request):
+     user, error = require_user(request)
+@@ -219,7 +218,6 @@
+         return response({"message": str(exc)}, 400)
+ 
+ 
+-@csrf_exempt
+ @require_http_methods(["GET", "PUT", "DELETE"])
+ def subject_detail(request, subject_id):
+     user, error = require_user(request)
+@@ -255,7 +253,6 @@
+     return response({"status": "ok"})
+ 
+ 
+-@csrf_exempt
+ @require_http_methods(["GET"])
+ def subject_stats(request, subject_id):
+     user, error = require_user(request)
+@@ -297,7 +294,16 @@
+     return serialize({**test, "questions": questions})
+ 
+ 
+-@csrf_exempt
++def shuffled_copy(values, limit=None):
++    """Sample without replacement using a partial Fisher-Yates shuffle."""
++    pool = list(values)
++    size = len(pool) if limit is None else min(limit, len(pool))
++    for index in range(size):
++        other = index + randbelow(len(pool) - index)
++        pool[index], pool[other] = pool[other], pool[index]
++    return pool[:size]
++
++
+ @require_http_methods(["POST"])
+ def create_test(request, subject_id):
+     user, error = require_user(request)
+@@ -310,12 +316,11 @@
+     if not subject or not can_access_subject(user, subject):
+         return response({"message": "Блок вопросов не найден."}, 404)
+     questions = subject.get("questions", [])
+-    selected = sample(questions, min(10, len(questions)))
++    selected = shuffled_copy(questions, 10)
+     prepared = []
+     for question in selected:
+         options = [question["correct_answer"], *question["wrong_answers"]]
+-        shuffle(options)
+-        prepared.append({**question, "options": options})
++        prepared.append({**question, "options": shuffled_copy(options)})
+     test = {
+         "owner_id": str(user["_id"]),
+         "subject_id": subject_id,
+@@ -329,7 +334,6 @@
+     return response({"test": public_test(test)}, 201)
+ 
+ 
+-@csrf_exempt
+ @require_http_methods(["GET"])
+ def test_detail(request, test_id):
+     user, error = require_user(request)
+@@ -344,7 +348,6 @@
+     return response({"test": public_test(test)})
+ 
+ 
+-@csrf_exempt
+ @require_http_methods(["POST"])
+ def submit_test(request, test_id):
+     user, error = require_user(request)
+@@ -378,7 +381,6 @@
+     return response({"result": serialize(result)}, 201)
+ 
+ 
+-@csrf_exempt
+ @require_http_methods(["GET"])
+ def results(request):
+     user, error = require_user(request)
+@@ -388,7 +390,6 @@
+     return response({"results": [serialize(item) for item in db.results.find(query).sort("created_at", -1)]})
+ 
+ 
+-@csrf_exempt
+ @require_http_methods(["GET"])
+ def result_detail(request, result_id):
+     user, error = require_user(request)
+@@ -403,7 +404,6 @@
+     return response({"result": serialize(result)})
+ 
+ 
+-@csrf_exempt
+ @require_http_methods(["GET"])
+ def admin_overview(request):
+     _, error = require_admin(request)
+@@ -434,7 +434,6 @@
+     })
+ 
+ 
+-@csrf_exempt
+ @require_http_methods(["GET"])
+ def admin_users(request):
+     _, error = require_admin(request)
+@@ -444,7 +443,6 @@
+     return response({"users": users})
+ 
+ 
+-@csrf_exempt
+ @require_http_methods(["PUT"])
+ def admin_user_detail(request, user_id):
+     admin, error = require_admin(request)
+@@ -489,7 +487,6 @@
+     return response({"user": public_user(target)})
+ 
+ 
+-@csrf_exempt
+ @require_http_methods(["GET"])
+ def audit_records(request):
+     _, error = require_admin(request)
+@@ -498,7 +495,6 @@
+     return response({"audit": list_audit()})
+ 
+ 
+-@csrf_exempt
+ @require_http_methods(["GET"])
+ def backup(request):
+     _, error = require_admin(request)
+diff --git a/backend/tests/test_api.py b/backend/tests/test_api.py
+--- a/backend/tests/test_api.py
++++ b/backend/tests/test_api.py
+@@ -266,3 +266,17 @@
+     assert api.send("post", "/auth/logout/").status_code == 200
+     assert api.get("/auth/me/").status_code == 401
+     assert API(client).get("/auth/social/session/").status_code == 401
++
++
++def test_csrf_cookie_header_and_origin():
++    from django.test import Client
++
++    browser = Client(enforce_csrf_checks=True)
++    endpoint = "/api/auth/register/"
++    data = {"username": "Student", "email": "csrf@example.org", "password": PASSWORD}
++    assert browser.post(endpoint, data, content_type="application/json").status_code == 403
++    ticket = browser.get("/api/auth/csrf/")
++    assert "no-store" in ticket["Cache-Control"]
++    headers = {"HTTP_X_CSRFTOKEN": ticket.json()["token"], "content_type": "application/json"}
++    assert browser.post(endpoint, data, HTTP_ORIGIN="https://invalid.example", **headers).status_code == 403
++    assert browser.post(endpoint, data, HTTP_ORIGIN="http://localhost:5173", **headers).status_code == 201
+diff --git a/backend/tests/test_units.py b/backend/tests/test_units.py
+--- a/backend/tests/test_units.py
++++ b/backend/tests/test_units.py
+@@ -136,3 +136,14 @@
+     assert result["wrong_answers"] == (["a", "b", "c"] if expected == "new" else ["x", "y", "z"])
+     assert len(calls) == 1
+     assert "HTTP?" in calls[0]["input"]
++
++
++def test_shuffled_copy_never_mutates_source(monkeypatch):
++    from core import views
++
++    monkeypatch.setattr(views, "randbelow", lambda bound: bound - 1)
++    original = ["A", "B", "C"]
++    assert views.shuffled_copy(original, 2) == ["C", "A"]
++    assert views.shuffled_copy(original) == ["C", "A", "B"]
++    assert views.shuffled_copy([]) == []
++    assert original == ["A", "B", "C"]
+diff --git a/backend/tprepare_backend/settings.py b/backend/tprepare_backend/settings.py
+--- a/backend/tprepare_backend/settings.py
++++ b/backend/tprepare_backend/settings.py
+@@ -84,6 +84,7 @@
+     origin.strip()
+     for origin in os.getenv("FRONTEND_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
+ ]
++CSRF_TRUSTED_ORIGINS = FRONTEND_ORIGINS
+ FRONTEND_URL = os.getenv("FRONTEND_URL", FRONTEND_ORIGINS[0])
+ 
+ SITE_ID = int(os.getenv("DJANGO_SITE_ID", "1"))
+diff --git a/backend/tprepare_backend/urls.py b/backend/tprepare_backend/urls.py
+--- a/backend/tprepare_backend/urls.py
++++ b/backend/tprepare_backend/urls.py
+@@ -6,6 +6,7 @@
+ urlpatterns = [
+     path("admin/", admin.site.urls),
+     path("accounts/", include("allauth.urls")),
++    path("api/auth/csrf/", views.csrf_token),
+     path("api/health/", views.health),
+     path("api/auth/register/", views.register),
+     path("api/auth/login/", views.login),
+diff --git a/tools/extract_pdf_text.py b/tools/extract_pdf_text.py
+--- a/tools/extract_pdf_text.py
++++ b/tools/extract_pdf_text.py
+@@ -187,7 +187,7 @@
+                     if len(stack) > 8:
+                         stack = stack[-8:]
+         page_text = "".join(lines)
+-        page_text = re.sub(r"[ \t]+\n", "\n", page_text)
++        page_text = "\n".join(line.rstrip(" \t") for line in page_text.split("\n"))
+         page_text = re.sub(r"\n{3,}", "\n\n", page_text)
+         if page_text.strip():
+             result.append(f"\n\n--- page {page_index} ---\n{page_text.strip()}")
+diff --git a/vue-project/src/components/LoginPopUp.vue b/vue-project/src/components/LoginPopUp.vue
+--- a/vue-project/src/components/LoginPopUp.vue
++++ b/vue-project/src/components/LoginPopUp.vue
+@@ -158,7 +158,6 @@
+         color: #202124;
+     }
+   &__content {
+-    background-color: @light_gray;
+     border-radius: 8px;
+     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+     width: 300px;
+diff --git a/vue-project/src/components/PopUp.vue b/vue-project/src/components/PopUp.vue
+--- a/vue-project/src/components/PopUp.vue
++++ b/vue-project/src/components/PopUp.vue
+@@ -112,7 +112,6 @@
+ 
+ <style lang="less">
+ .popup {
+-  background-color: white;
+   position: fixed;
+   top: 0;
+   left: 0;
+diff --git a/vue-project/src/components/ReferalPopUp.vue b/vue-project/src/components/ReferalPopUp.vue
+--- a/vue-project/src/components/ReferalPopUp.vue
++++ b/vue-project/src/components/ReferalPopUp.vue
+@@ -1,8 +1,8 @@
+ <template>
+   <div class="referal-popup">
+     <div class="referal-popup__content">
+-      <p class="referal-popup__title">Поделитесь ссылкой</p>
+-      <input type="text" class="share-input" :value="referralLink" readonly>
++      <label class="referal-popup__title" for="referral-link">Поделитесь ссылкой</label>
++      <input id="referral-link" type="text" class="share-input" :value="referralLink" readonly>
+       <button class="close-btn btn" @click="$emit('close')"> 
+         <svg class="close-btn__icon" width="20" height="20" viewBox="0 0 24 24">
+         <path d="M11.9998 13.4L7.0998 18.3C6.91647 18.4834 6.68314 18.575 6.3998 18.575C6.11647 18.575 5.88314 18.4834 5.6998 18.3C5.51647 18.1167 5.4248 17.8834 5.4248 17.6C5.4248 17.3167 5.51647 17.0834 5.6998 16.9L10.5998 12L5.6998 7.10005C5.51647 6.91672 5.4248 6.68338 5.4248 6.40005C5.4248 6.11672 5.51647 5.88338 5.6998 5.70005C5.88314 5.51672 6.11647 5.42505 6.3998 5.42505C6.68314 5.42505 6.91647 5.51672 7.0998 5.70005L11.9998 10.6L16.8998 5.70005C17.0831 5.51672 17.3165 5.42505 17.5998 5.42505C17.8831 5.42505 18.1165 5.51672 18.2998 5.70005C18.4831 5.88338 18.5748 6.11672 18.5748 6.40005C18.5748 6.68338 18.4831 6.91672 18.2998 7.10005L13.3998 12L18.2998 16.9C18.4831 17.0834 18.5748 17.3167 18.5748 17.6C18.5748 17.8834 18.4831 18.1167 18.2998 18.3C18.1165 18.4834 17.8831 18.575 17.5998 18.575C17.3165 18.575 17.0831 18.4834 16.8998 18.3L11.9998 13.4Z" fill="black"/>
+diff --git a/vue-project/src/components/UploadPopUp.vue b/vue-project/src/components/UploadPopUp.vue
+--- a/vue-project/src/components/UploadPopUp.vue
++++ b/vue-project/src/components/UploadPopUp.vue
+@@ -191,8 +191,6 @@
+     }
+     &__btn{
+         margin-top: 30px;
+-        padding-left: 20px;
+-        padding-right: 20px;
+         padding: 12px 37px;
+ 
+     }
+diff --git a/vue-project/src/main.js b/vue-project/src/main.js
+--- a/vue-project/src/main.js
++++ b/vue-project/src/main.js
+@@ -15,4 +15,9 @@
+ 
+ app.use(router);
+ 
+-router.isReady().then(() => app.mount("#app"));
++router.isReady()
++  .then(() => app.mount("#app"))
++  .catch((error) => {
++    console.error("Ошибка запуска приложения", error);
++    document.getElementById("app").textContent = "Не удалось открыть приложение. Обновите страницу.";
++  });
+diff --git a/vue-project/src/pages/AdminPanel.vue b/vue-project/src/pages/AdminPanel.vue
+--- a/vue-project/src/pages/AdminPanel.vue
++++ b/vue-project/src/pages/AdminPanel.vue
+@@ -38,7 +38,7 @@
+               <td>{{ user.username }}</td>
+               <td>{{ user.email }}</td>
+               <td>
+-                <select :value="user.role" @change="changeUserRole(user, $event.target.value)">
++                <select :aria-label="`Роль пользователя ${user.username}`" :value="user.role" @change="changeUserRole(user, $event.target.value)">
+                   <option value="student">Пользователь</option>
+                   <option value="admin">Администратор</option>
+                 </select>
+diff --git a/vue-project/src/pages/Registration.vue b/vue-project/src/pages/Registration.vue
+--- a/vue-project/src/pages/Registration.vue
++++ b/vue-project/src/pages/Registration.vue
+@@ -3,7 +3,7 @@
+       <h1 class = "reg__text">Регистрация</h1>
+       <form @submit.prevent="handleRegistration">
+         <div class="reg__form">
+-          <label class = "reg__form-text" for="name">Имя:</label>
++          <label class = "reg__form-text" for="username">Имя:</label>
+           <input
+             class = "reg__form-input"
+             type="text"
+diff --git a/vue-project/src/services/security.js b/vue-project/src/services/security.js
+--- a/vue-project/src/services/security.js
++++ b/vue-project/src/services/security.js
+@@ -1,4 +1,4 @@
+-const API_BASE_URL = import.meta.env?.VITE_API_BASE_URL || "http://127.0.0.1:8000/api";
++const API_BASE_URL = import.meta.env?.VITE_API_BASE_URL || (globalThis.location?.hostname === "localhost" ? "http://localhost:8000/api" : "http://127.0.0.1:8000/api");
+ const BACKEND_BASE_URL = API_BASE_URL.replace(/\/api\/?$/, "");
+ const SESSION_KEY = "tprepare.session";
+ 
+@@ -29,6 +29,14 @@
+   }
+   if (session?.token) {
+     headers.set("Authorization", `Bearer ${session.token}`);
++  }
++
++  if (!["GET", "HEAD", "OPTIONS"].includes(options.method ?? "GET")) {
++    const csrf = await fetch(`${API_BASE_URL}/auth/csrf/`, { credentials: "include", cache: "no-store" });
++    const token = csrf.ok && (await csrf.json()).token;
++    if (!token) throw new Error("Не удалось получить токен защиты запроса.");
++    headers.set("X-CSRFToken", token);
++    options = { ...options, credentials: "include" };
+   }
+ 
+   const response = await fetch(`${API_BASE_URL}${path}`, {
+diff --git a/vue-project/tests/security.spec.js b/vue-project/tests/security.spec.js
+--- a/vue-project/tests/security.spec.js
++++ b/vue-project/tests/security.spec.js
+@@ -1,13 +1,17 @@
+ // @vitest-environment node
+ import assert from "node:assert/strict";
+-import { beforeEach, afterEach, it, vi } from "vitest";
++import { beforeEach, afterEach, it, vi, expect } from "vitest";
+ afterEach(() => vi.restoreAllMocks());
+-const test = (name, run) => it(name, () => run({ mock: {
+-  method(object, key, implementation) {
+-    const spy = vi.spyOn(object, key).mockImplementation(implementation);
+-    return { mock: { restore: () => spy.mockRestore(), callCount: () => spy.mock.calls.length } };
+-  },
+-} }));
++const test = (name, run) => it(name, async () => {
++
++  await run({ mock: {
++    method(object, key, implementation) {
++      const spy = vi.spyOn(object, key).mockImplementation(implementation);
++      return { mock: { restore: () => spy.mockRestore(), callCount: () => spy.mock.calls.length } };
++    },
++  } });
++  expect(events.filter(type => type !== "tprepare-session-changed")).toEqual([]);
++});
+ import * as api from "../src/services/security.js";
+ 
+ const sessionKey = "tprepare.session";
+@@ -32,6 +36,14 @@
+ 
+ function expectRequest(t, path, { method = "GET", payload, status = 200, check } = {}) {
+   return t.mock.method(globalThis, "fetch", async (url, options = {}) => {
++    if (new URL(url).pathname === "/api/auth/csrf/") {
++      assert.equal(options.credentials, "include");
++      return Response.json({ token: "test-csrf" });
++    }
++    if (method !== "GET") {
++      assert.equal(options.headers.get("X-CSRFToken"), "test-csrf");
++      assert.equal(options.credentials, "include");
++    }
+     assert.equal(new URL(url).pathname, "/api" + path);
+     assert.equal(options.method ?? "GET", method);
+     check?.(options);
+@@ -152,7 +164,7 @@
+       check: (options) => { if (body !== undefined) assert.deepEqual(JSON.parse(options.body), body); },
+     });
+     const data = await run();
+-    assert.equal(fetch.mock.callCount(), 1);
++    assert.equal(fetch.mock.callCount(), method === "GET" ? 1 : 2);
+     if (expected === undefined) assert.equal(data, undefined);
+     else for (const [key, value] of Object.entries(expected)) assert.deepEqual(data[key], value);
+     if (path === "/auth/change-password/") assert.equal(api.getSession(), null);
+@@ -208,3 +220,10 @@
+   assert.deepEqual(api.normalizeQuestions({}), []);
+   assert.deepEqual(api.questionsFromPlainText(' \n'), []);
+ });
++
++it("does not submit credentials when the CSRF endpoint fails", async () => {
++  const fetch = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("", { status: 503 }));
++  await expect(api.loginUser({ email: user.email, password: "test" })).rejects.toThrow(/токен/);
++  expect(fetch).toHaveBeenCalledTimes(1);
++  expect(fetch.mock.calls[0][0]).toMatch(/auth\/csrf\/$/);
++});
+diff --git a/vue-project/tests/startup.spec.js b/vue-project/tests/startup.spec.js
+new file mode 100644
+--- /dev/null
++++ b/vue-project/tests/startup.spec.js
+@@ -0,0 +1,31 @@
++import { afterEach, expect, it, vi } from "vitest";
++
++const { mount, ready } = vi.hoisted(() => ({ mount: vi.fn(), ready: vi.fn() }));
++vi.mock("vue", () => ({
++  createApp: () => ({ config: { globalProperties: {} }, use: vi.fn(), mount }),
++}));
++vi.mock("../src/router", () => ({ default: { isReady: ready } }));
++vi.mock("../src/App.vue", () => ({ default: {} }));
++vi.mock("../src/global", () => ({ default: { format: vi.fn() } }));
++
++afterEach(() => {
++  vi.restoreAllMocks();
++  vi.resetModules();
++  vi.clearAllMocks();
++  document.body.replaceChildren();
++});
++
++it("mounts the app when routing is ready", async () => {
++  ready.mockResolvedValueOnce();
++  await import("../src/main.js");
++  expect(mount).toHaveBeenCalledWith("#app");
++});
++
++it("shows a recovery message on router failure", async () => {
++  document.body.innerHTML = '<div id="app"></div>';
++  vi.spyOn(console, "error").mockImplementation(() => {});
++  ready.mockRejectedValueOnce(new Error("router failed"));
++  await import("../src/main.js");
++  expect(mount).not.toHaveBeenCalled();
++  expect(document.body.textContent).toContain("Обновите страницу");
++});
+diff --git a/vue-project/vite.config.js b/vue-project/vite.config.js
+--- a/vue-project/vite.config.js
++++ b/vue-project/vite.config.js
+@@ -6,8 +6,8 @@
+ 
+ // https://vite.dev/config/
+ export default defineConfig(({ mode }) => {
+-  const api = loadEnv(mode, process.cwd()).VITE_API_BASE_URL || 'http://127.0.0.1:8000/api'
+-  const origin = new URL(api, 'http://localhost').origin
++  const api = loadEnv(mode, process.cwd()).VITE_API_BASE_URL
++  const origin = api ? new URL(api, 'http://localhost').origin : 'http://127.0.0.1:8000 http://localhost:8000'
+   return {
+     preview: {
+       headers: {
+diff --git a/vue-project/vitest.config.js b/vue-project/vitest.config.js
+--- a/vue-project/vitest.config.js
++++ b/vue-project/vitest.config.js
+@@ -7,7 +7,7 @@
+   css: { preprocessorOptions: { less: { additionalData: '@import "@/styles/variables.less"; @import "@/styles/mixins.less";' } } },
+   test: {
+     environment: 'jsdom', include: ['tests/**/*.spec.js'], restoreMocks: true,
+-    coverage: { provider: 'v8', include: ['src/**/*.{js,vue}'], exclude: ['src/main.js'], reporter: ['text', 'json-summary', 'lcov', 'html'] },
++    coverage: { provider: 'v8', include: ['src/**/*.{js,vue}'], reporter: ['text', 'json-summary', 'lcov', 'html'] },
+     reporters: ['default', 'junit'], outputFile: { junit: 'test-results/vue.xml' },
+   },
+ });

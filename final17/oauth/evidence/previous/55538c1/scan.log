@@ -1,0 +1,138 @@
+[INFO]  Bootstrapper: Unable to read "package.json" file: Error: ENOENT: no such file or directory, open '/private/tmp/tpr17/src/package.json'
+[INFO]  Bootstrapper: Platform: darwin arm64
+[INFO]  Bootstrapper: Server URL: http://127.0.0.1:19000
+[INFO]  Bootstrapper: Using SonarScanner for NPM (@sonar/scan)
+[INFO]  Bootstrapper: Version: 5.1.0
+[INFO]  Bootstrapper: SonarQube server version: 26.12.0
+[INFO]  Bootstrapper: JRE provisioning is supported
+[INFO]  Bootstrapper: Using JRE from the cache
+[INFO]  ScannerEngine: Starting SonarScanner Engine...
+[INFO]  ScannerEngine: Java 21.0.13.1 Eclipse Adoptium (64-bit)
+[INFO]  ScannerEngine: Load global settings
+[INFO]  ScannerEngine: Load global settings (done) | time=199ms
+[INFO]  ScannerEngine: Server id: 147B411E-AaKCiauc_5gv8ql7bZOw
+[INFO]  ScannerEngine: Loading required plugins
+[INFO]  ScannerEngine: Load plugins index
+[INFO]  ScannerEngine: Load plugins index (done) | time=135ms
+[INFO]  ScannerEngine: Load/download plugins
+[INFO]  ScannerEngine: Load/download plugins (done) | time=7ms
+[INFO]  ScannerEngine: Load project settings for component key: 't-prepare'
+[INFO]  ScannerEngine: Load project settings for component key: 't-prepare' (done) | time=31ms
+[INFO]  ScannerEngine: Process project properties
+[INFO]  ScannerEngine: Process project properties (done) | time=136ms
+[INFO]  ScannerEngine: Project key: t-prepare
+[INFO]  ScannerEngine: Base dir: /private/tmp/tpr17/src
+[INFO]  ScannerEngine: Working dir: /tmp/tpr17/work
+[INFO]  ScannerEngine: Load quality profiles
+[INFO]  ScannerEngine: Load quality profiles (done) | time=176ms
+[INFO]  ScannerEngine: Load active rules
+[INFO]  ScannerEngine: Load active rules (done) | time=322ms
+[INFO]  ScannerEngine: Load analysis cache
+[INFO]  ScannerEngine: Load analysis cache | time=68ms
+[INFO]  ScannerEngine: Preprocessing files...
+[INFO]  ScannerEngine: 4 languages detected in 102 preprocessed files (done) | time=74ms
+[INFO]  ScannerEngine: 1 file ignored because of inclusion/exclusion patterns
+[INFO]  ScannerEngine: 7 directories skipped because of exclusion patterns (content not counted)
+[INFO]  ScannerEngine: Loading plugins for detected languages
+[INFO]  ScannerEngine: Load/download plugins
+[INFO]  ScannerEngine: Load/download plugins (done) | time=10ms
+[INFO]  ScannerEngine: Load project repositories
+[INFO]  ScannerEngine: Load project repositories (done) | time=85ms
+[INFO]  ScannerEngine: Indexing files...
+[INFO]  ScannerEngine: Project configuration:
+[INFO]  ScannerEngine:   Excluded sources: backend/tprepare_backend/test_settings.py, **/__pycache__/**
+[INFO]  ScannerEngine: 102 files indexed (done) | time=10ms
+[INFO]  ScannerEngine: Quality profile for css: Sonar way core
+[INFO]  ScannerEngine: Quality profile for js: Sonar way core
+[INFO]  ScannerEngine: Quality profile for json: Sonar way comprehensive
+[INFO]  ScannerEngine: Quality profile for py: Sonar way core
+[INFO]  ScannerEngine: ------------- Run sensors on module T-Prepare
+[INFO]  ScannerEngine: Load metrics repository
+[INFO]  ScannerEngine: Load metrics repository (done) | time=29ms
+[INFO]  ScannerEngine: Reflections took 32 ms to scan 1 urls, producing 30 keys and 313 values
+[INFO]  ScannerEngine: Sensor IaC YAML File Type Classification Sensor [iac]
+[INFO]  ScannerEngine: Sensor IaC YAML File Type Classification Sensor [iac] (done) | time=14ms
+[INFO]  ScannerEngine: Sensor IaC CloudFormation Sensor [iac]
+[INFO]  ScannerEngine: There are no files to be analyzed for the CloudFormation language
+[INFO]  ScannerEngine: Sensor IaC CloudFormation Sensor [iac] (done) | time=0ms
+[INFO]  ScannerEngine: Sensor IaC cfn-lint report Sensor [iac]
+[INFO]  ScannerEngine: Sensor IaC cfn-lint report Sensor [iac] (done) | time=0ms
+[INFO]  ScannerEngine: Sensor IaC hadolint report Sensor [iac]
+[INFO]  ScannerEngine: Sensor IaC hadolint report Sensor [iac] (done) | time=0ms
+[INFO]  ScannerEngine: Sensor IaC Azure Resource Manager Sensor [iac]
+[INFO]  ScannerEngine: There are no files to be analyzed for the Azure Resource Manager language
+[INFO]  ScannerEngine: Sensor IaC Azure Resource Manager Sensor [iac] (done) | time=0ms
+[INFO]  ScannerEngine: Sensor Java Config Sensor [iac]
+[INFO]  ScannerEngine: There are no files to be analyzed for the Java language
+[INFO]  ScannerEngine: Sensor Java Config Sensor [iac] (done) | time=0ms
+[INFO]  ScannerEngine: Sensor IaC Docker Sensor [iac]
+[INFO]  ScannerEngine: There are no files to be analyzed for the Docker language
+[INFO]  ScannerEngine: Sensor IaC Docker Sensor [iac] (done) | time=2ms
+[INFO]  ScannerEngine: Sensor Python Sensor [python]
+[INFO]  ScannerEngine: Starting global symbols computation
+[INFO]  ScannerEngine: 30 source files to be analyzed
+[INFO]  ScannerEngine: 30/30 source files have been analyzed
+[INFO]  ScannerEngine: Finished step global symbols computation in 676ms
+[INFO]  ScannerEngine: Starting rules execution
+[INFO]  ScannerEngine: 30 source files to be analyzed
+[INFO]  ScannerEngine: 30/30 source files have been analyzed
+[INFO]  ScannerEngine: Finished step rules execution in 724ms
+[INFO]  ScannerEngine: The Python analyzer was able to leverage cached data from previous analyses for 0 out of 30 files. These files were not parsed.
+[INFO]  ScannerEngine: Sensor Python Sensor [python] (done) | time=1729ms
+[INFO]  ScannerEngine: Sensor Cobertura Sensor for Python coverage [python]
+[INFO]  ScannerEngine: Python test coverage
+[INFO]  ScannerEngine: Parsing report '/private/tmp/tpr17/src/sonar-coverage.xml'
+[INFO]  ScannerEngine: Sensor Cobertura Sensor for Python coverage [python] (done) | time=119ms
+[INFO]  ScannerEngine: Sensor PythonXUnitSensor [python]
+[INFO]  ScannerEngine: Sensor PythonXUnitSensor [python] (done) | time=62ms
+[INFO]  ScannerEngine: Sensor Python Dependency Sensor [python]
+[INFO]  ScannerEngine: Sensor Python Dependency Sensor [python] (done) | time=8ms
+[INFO]  ScannerEngine: Sensor HTML [web]
+[INFO]  ScannerEngine: Sensor HTML [web] (done) | time=78ms
+[INFO]  ScannerEngine: Sensor JavaScript/TypeScript Coverage [javascript]
+[INFO]  ScannerEngine: Analysing [/private/tmp/tpr17/src/sonar-lcov.info]
+[INFO]  ScannerEngine: Sensor JavaScript/TypeScript Coverage [javascript] (done) | time=14ms
+[INFO]  ScannerEngine: Sensor TextAndSecretsSensor [text]
+[INFO]  ScannerEngine: Available processors: 8
+[INFO]  ScannerEngine: Using 8 threads for analysis.
+[INFO]  ScannerEngine: Start fetching files for the text and secrets analysis
+[INFO]  ScannerEngine: Using Git CLI to retrieve dirty files
+[WARN]  ScannerEngine: Retrieving only language associated files, make sure to run the analysis inside a git repository to make use of inclusions specified via "sonar.text.inclusions"
+[INFO]  ScannerEngine: Starting the text and secrets analysis
+[INFO]  ScannerEngine: 77 source files to be analyzed for the text and secrets analysis
+[INFO]  ScannerEngine: 77/77 source files have been analyzed for the text and secrets analysis
+[INFO]  ScannerEngine: Sensor TextAndSecretsSensor [text] (done) | time=288ms
+[INFO]  ScannerEngine: ------------- Run sensors on project
+[INFO]  ScannerEngine: Sensor JavaScript/TypeScript/CSS analysis [javascript]
+[INFO]  ScannerEngine: Detected os: Mac OS X arch: aarch64 alpine: false. Platform: DARWIN_ARM64
+[INFO]  ScannerEngine: Deploy location /tmp/tp17-home/js/node-runtime, tagetRuntime: /tmp/tp17-home/js/node-runtime/node,  version: /tmp/tp17-home/js/node-runtime/version.txt
+[INFO]  ScannerEngine: Using embedded Node.js runtime.
+[INFO]  ScannerEngine: Using Node.js executable: '/tmp/tp17-home/js/node-runtime/node'.
+[INFO]  ScannerEngine: Memory configuration: OS (8192 MB), Node.js (2240 MB).
+[INFO]  ScannerEngine: gRPC analyze-project server listening on 127.0.0.1:65518
+[INFO]  ScannerEngine: Plugin version: [14.6.0.46571]
+[INFO]  ScannerEngine: Found 0 tsconfig.json file(s): []
+[INFO]  ScannerEngine: 45 source files to be analyzed
+[INFO]  ScannerEngine: Analyzing 37 file(s) using default options [lib: lib.es2024.d.ts, lib.dom.d.ts]
+[INFO]  ScannerEngine: 45/45 source files have been analyzed
+[INFO]  ScannerEngine: Hit the cache for 0 out of 37
+[INFO]  ScannerEngine: Miss the cache for 37 out of 37: ANALYSIS_MODE_INELIGIBLE [37/37]
+[INFO]  ScannerEngine: Sensor JavaScript/TypeScript/CSS analysis [javascript] (done) | time=6078ms
+[INFO]  ScannerEngine: Sensor IaC Project Sensor [iac]
+[INFO]  ScannerEngine: Sensor IaC Project Sensor [iac] (done) | time=1ms
+[INFO]  ScannerEngine: Sensor Zero Coverage Sensor
+[INFO]  ScannerEngine: Sensor Zero Coverage Sensor (done) | time=3ms
+[INFO]  ScannerEngine: ------------- Gather SCA dependencies on project
+[INFO]  ScannerEngine: Dependency analysis skipped
+[INFO]  ScannerEngine: SCM Publisher is disabled
+[INFO]  ScannerEngine: CPD Executor 32 files had no CPD blocks
+[INFO]  ScannerEngine: CPD Executor Calculating CPD for 34 files
+[INFO]  ScannerEngine: CPD Executor CPD calculation finished (done) | time=16ms
+[INFO]  ScannerEngine: SCM revision ID '55538c17bbb37d3c9e5bb904bf48cd9a874f1a35'
+[INFO]  ScannerEngine: Analysis report generated in 187ms, dir size=741.6 kB
+[INFO]  ScannerEngine: Analysis report compressed in 126ms, zip size=377.8 kB
+[INFO]  ScannerEngine: Analysis report uploaded in 178ms
+[INFO]  ScannerEngine: ------------- Check Quality Gate status
+[INFO]  ScannerEngine: Waiting for the analysis report to be processed (max 300s)
+[ERROR] ScannerEngine: QUALITY GATE STATUS: FAILED - View details on http://127.0.0.1:19000/dashboard?id=t-prepare
+[ERROR] Bootstrapper: An error occurred: Error: Scanner engine failed with code 1

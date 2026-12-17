@@ -1,0 +1,92 @@
+[
+  {
+    "url": "http://127.0.0.1:5173/",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY",
+      "content-security-policy": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+      "server": null,
+      "strict-transport-security": null
+    }
+  },
+  {
+    "url": "http://127.0.0.1:5173/personalaccount",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY",
+      "content-security-policy": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+      "server": null,
+      "strict-transport-security": null
+    }
+  },
+  {
+    "url": "http://127.0.0.1:5173/admin",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY",
+      "content-security-policy": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+      "server": null,
+      "strict-transport-security": null
+    }
+  },
+  {
+    "url": "http://127.0.0.1:5173/assets/index-Du7twxj7.css",
+    "status": 200,
+    "headers": {
+      "content-type": "text/css",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY",
+      "content-security-policy": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+      "server": null,
+      "strict-transport-security": null
+    }
+  },
+  {
+    "url": "http://127.0.0.1:5173/assets/TinkoffSans-Regular-ng8UzQc7.ttf",
+    "status": 200,
+    "headers": {
+      "content-type": "font/ttf",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY",
+      "content-security-policy": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; form-action 'self'; connect-src 'self' http://127.0.0.1:18080",
+      "server": null,
+      "strict-transport-security": null
+    }
+  },
+  {
+    "url": "http://127.0.0.1:18080/api/health/",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY",
+      "content-security-policy": "default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+      "server": "T-Prepare",
+      "strict-transport-security": null
+    }
+  },
+  {
+    "url": "http://127.0.0.1:18080/api/auth/csrf/",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY",
+      "content-security-policy": "default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+      "server": "T-Prepare",
+      "strict-transport-security": null
+    },
+    "cookieAttributes": [
+      " HttpOnly",
+      " Max-Age=31449600",
+      " Path=/",
+      " SameSite=Lax"
+    ]
+  }
+]

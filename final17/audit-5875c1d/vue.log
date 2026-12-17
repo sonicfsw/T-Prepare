@@ -1,0 +1,82 @@
+
+> vue-project@0.0.0 test:coverage
+> vitest run --coverage
+
+
+ RUN  v4.1.12 ./src/vue-project
+      Coverage enabled with v8
+
+ ✓ tests/security.spec.js (25 tests) 35ms
+ ✓ tests/startup.spec.js (2 tests) 41ms
+stdout | tests/router.spec.js > route role=null path=/personalaccount
+[audit] access.denied { path: '/personalaccount' }
+
+stdout | tests/router.spec.js > route role=null path=/exam
+[audit] access.denied { path: '/exam' }
+
+stdout | tests/router.spec.js > route role=null path=/admin
+[audit] access.denied { path: '/admin' }
+
+stdout | tests/router.spec.js > route role=student path=/admin
+[audit] access.denied_admin_page { path: '/admin' }
+
+ ✓ tests/router.spec.js (7 tests) 41ms
+ ✓ tests/components.spec.js (19 tests) 309ms
+
+ Test Files  4 passed (4)
+      Tests  53 passed (53)
+   Start at  23:06:05
+   Duration  1.12s (transform 362ms, setup 0ms, import 489ms, tests 425ms, environment 1.03s)
+
+JUNIT report written to ./src/vue-project/test-results/vue.xml
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   62.77 |    44.25 |   51.65 |   63.86 |                   
+ src               |   61.53 |      100 |      60 |   66.66 |                   
+  App.vue          |       0 |      100 |       0 |       0 | 2-18              
+ src/components    |    44.6 |     31.4 |   32.58 |   45.26 |                   
+  HelloWorld.vue   |       0 |        0 |     100 |       0 | 11-12             
+  ListArticles.vue |       0 |        0 |       0 |       0 | 2-70              
+  LoginPopUp.vue   |   15.15 |        0 |       0 |   15.62 | ...6,38-49,58-103 
+  PageFooter.vue   |       0 |      100 |       0 |       0 | 3-49              
+  PageHeader.vue   |       0 |        0 |       0 |       0 | 4-83              
+  PopUp.vue        |   89.28 |     93.1 |   85.71 |   88.46 | 18,22,91          
+  TheWelcome.vue   |       0 |        0 |       0 |       0 | 9-92              
+  UploadPopUp.vue  |   89.09 |    88.23 |      75 |   88.88 | ...,51,60,103-104 
+  WelcomeItem.vue  |       0 |      100 |     100 |       0 | 2-6               
+ ...omponents/card |       0 |        0 |       0 |       0 |                   
+  CardArticle.vue  |       0 |        0 |       0 |       0 | 2-15              
+ ...mponents/icons |       0 |        0 |     100 |       0 |                   
+  ...Community.vue |       0 |        0 |     100 |       0 | 2                 
+  ...mentation.vue |       0 |        0 |     100 |       0 | 2                 
+  ...Ecosystem.vue |       0 |        0 |     100 |       0 | 2                 
+  IconSupport.vue  |       0 |        0 |     100 |       0 | 2                 
+  IconTooling.vue  |       0 |        0 |     100 |       0 | 3                 
+ ...components/svg |       0 |        0 |     100 |       0 |                   
+  SvgLogo.vue      |       0 |        0 |     100 |       0 | 2                 
+ src/global        |       0 |      100 |     100 |       0 |                   
+  index.js         |       0 |      100 |     100 |       0 | 3                 
+ src/pages         |   59.45 |    31.51 |   49.18 |   60.81 |                   
+  AdminPanel.vue   |   29.68 |        0 |       0 |   31.14 | ...78,100,124-200 
+  ...hCallback.vue |     100 |       75 |     100 |     100 | 22                
+  ...alAccount.vue |   97.67 |    81.48 |   94.44 |    97.5 | 110               
+  Registration.vue |       0 |        0 |       0 |       0 | 2-72              
+  contacts.vue     |   66.66 |        0 |     100 |     100 | 31                
+  exam.vue         |   94.11 |       90 |     100 |     100 | 66-76             
+  index.vue        |   44.44 |        0 |       0 |      50 | 16-20,58-64       
+ src/pages/blog    |       0 |        0 |       0 |       0 |                   
+  [id].vue         |       0 |        0 |       0 |       0 | 2-52              
+ src/router        |   86.66 |      100 |   71.42 |   86.66 |                   
+  index.js         |   86.66 |      100 |   71.42 |   86.66 | 26-31             
+ src/services      |     100 |    94.49 |     100 |     100 |                   
+  security.js      |     100 |    94.49 |     100 |     100 | 1,70,153,317      
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 62.77% ( 376/599 )
+Branches     : 44.25% ( 239/540 )
+Functions    : 51.65% ( 109/211 )
+Lines        : 63.86% ( 357/559 )
+================================================================================

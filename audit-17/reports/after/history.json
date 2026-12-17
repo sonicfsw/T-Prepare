@@ -1,0 +1,1713 @@
+{
+  "total": 34,
+  "p": 1,
+  "ps": 100,
+  "paging": {
+    "pageIndex": 1,
+    "pageSize": 100,
+    "total": 34
+  },
+  "effortTotal": 210,
+  "issues": [
+    {
+      "key": "c65fb7f7-4264-44d4-99ed-6287f729bb09",
+      "rule": "python:S2245",
+      "severity": "MAJOR",
+      "component": "t-prepare:backend/core/views.py",
+      "project": "t-prepare",
+      "hash": "cc7cd02067c0d73117dae00ccd0a8590",
+      "textRange": {
+        "startLine": 310,
+        "endLine": 310,
+        "startOffset": 15,
+        "endOffset": 61
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Make sure that using this pseudorandom number generator is safe here.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "cryptography",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-12-17T05:53:23+0000",
+      "updateDate": "2026-12-17T05:54:46+0000",
+      "closeDate": "2026-12-17T05:54:46+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "e61219b7-29d8-4c3a-a88a-eac1abc82d53",
+      "rule": "python:S2245",
+      "severity": "MAJOR",
+      "component": "t-prepare:backend/core/views.py",
+      "project": "t-prepare",
+      "hash": "788a9bcd9ff22f16c050d0487a981f52",
+      "textRange": {
+        "startLine": 314,
+        "endLine": 314,
+        "startOffset": 8,
+        "endOffset": 28
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Make sure that using this pseudorandom number generator is safe here.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "cryptography",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-12-17T05:53:23+0000",
+      "updateDate": "2026-12-17T05:54:46+0000",
+      "closeDate": "2026-12-17T05:54:46+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "1d8fd90f-292e-4083-a8c2-94db689e08c0",
+      "rule": "python:S4502",
+      "severity": "CRITICAL",
+      "component": "t-prepare:backend/core/views.py",
+      "project": "t-prepare",
+      "hash": "c889bfdaef69d1992e0729571116a627",
+      "textRange": {
+        "startLine": 110,
+        "endLine": 110,
+        "startOffset": 1,
+        "endOffset": 12
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Make sure disabling CSRF protection is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "django",
+        "flask",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "1daefc95-fdab-4991-a6b0-722e6d75f8cb",
+      "rule": "python:S2245",
+      "severity": "MAJOR",
+      "component": "t-prepare:backend/core/views.py",
+      "project": "t-prepare",
+      "hash": "c41f7e434a593ff161b243dec21e6ab1",
+      "textRange": {
+        "startLine": 317,
+        "endLine": 317,
+        "startOffset": 8,
+        "endOffset": 24
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Make sure that using this pseudorandom number generator is safe here.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "cryptography",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "22fdc536-d64f-4592-bdd0-2ee933cbfd04",
+      "rule": "python:S4502",
+      "severity": "CRITICAL",
+      "component": "t-prepare:backend/core/views.py",
+      "project": "t-prepare",
+      "hash": "c889bfdaef69d1992e0729571116a627",
+      "textRange": {
+        "startLine": 406,
+        "endLine": 406,
+        "startOffset": 1,
+        "endOffset": 12
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Make sure disabling CSRF protection is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "django",
+        "flask",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "25ae38b3-8604-4489-bab2-53d4c2898c8e",
+      "rule": "python:S4502",
+      "severity": "CRITICAL",
+      "component": "t-prepare:backend/core/views.py",
+      "project": "t-prepare",
+      "hash": "c889bfdaef69d1992e0729571116a627",
+      "textRange": {
+        "startLine": 391,
+        "endLine": 391,
+        "startOffset": 1,
+        "endOffset": 12
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Make sure disabling CSRF protection is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "django",
+        "flask",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "2c0d66fc-c3ec-4e63-8f72-13f1b806ef44",
+      "rule": "python:S4502",
+      "severity": "CRITICAL",
+      "component": "t-prepare:backend/core/views.py",
+      "project": "t-prepare",
+      "hash": "c889bfdaef69d1992e0729571116a627",
+      "textRange": {
+        "startLine": 347,
+        "endLine": 347,
+        "startOffset": 1,
+        "endOffset": 12
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Make sure disabling CSRF protection is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "django",
+        "flask",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "36625fa7-88f7-4e64-9d49-be34435916c0",
+      "rule": "python:S4502",
+      "severity": "CRITICAL",
+      "component": "t-prepare:backend/core/views.py",
+      "project": "t-prepare",
+      "hash": "c889bfdaef69d1992e0729571116a627",
+      "textRange": {
+        "startLine": 437,
+        "endLine": 437,
+        "startOffset": 1,
+        "endOffset": 12
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Make sure disabling CSRF protection is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "django",
+        "flask",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "3e123395-a4f8-4082-bcf8-92b6813ec3c7",
+      "rule": "python:S4502",
+      "severity": "CRITICAL",
+      "component": "t-prepare:backend/core/views.py",
+      "project": "t-prepare",
+      "hash": "c889bfdaef69d1992e0729571116a627",
+      "textRange": {
+        "startLine": 145,
+        "endLine": 145,
+        "startOffset": 1,
+        "endOffset": 12
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Make sure disabling CSRF protection is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "django",
+        "flask",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "4554e1fe-c681-4bba-a61f-57469cbee80f",
+      "rule": "python:S4502",
+      "severity": "CRITICAL",
+      "component": "t-prepare:backend/core/views.py",
+      "project": "t-prepare",
+      "hash": "c889bfdaef69d1992e0729571116a627",
+      "textRange": {
+        "startLine": 300,
+        "endLine": 300,
+        "startOffset": 1,
+        "endOffset": 12
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Make sure disabling CSRF protection is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "django",
+        "flask",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "473ea9b5-a1f8-4110-aebd-19efaf21c7d7",
+      "rule": "python:S4502",
+      "severity": "CRITICAL",
+      "component": "t-prepare:backend/core/views.py",
+      "project": "t-prepare",
+      "hash": "c889bfdaef69d1992e0729571116a627",
+      "textRange": {
+        "startLine": 381,
+        "endLine": 381,
+        "startOffset": 1,
+        "endOffset": 12
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Make sure disabling CSRF protection is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "django",
+        "flask",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "5552ae09-cfd9-4a32-a402-a86cfafc5a3b",
+      "rule": "python:S4502",
+      "severity": "CRITICAL",
+      "component": "t-prepare:backend/core/views.py",
+      "project": "t-prepare",
+      "hash": "c889bfdaef69d1992e0729571116a627",
+      "textRange": {
+        "startLine": 132,
+        "endLine": 132,
+        "startOffset": 1,
+        "endOffset": 12
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Make sure disabling CSRF protection is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "django",
+        "flask",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "593b60f4-ae63-4bb1-80ec-cc4f6895de37",
+      "rule": "python:S4502",
+      "severity": "CRITICAL",
+      "component": "t-prepare:backend/core/views.py",
+      "project": "t-prepare",
+      "hash": "c889bfdaef69d1992e0729571116a627",
+      "textRange": {
+        "startLine": 87,
+        "endLine": 87,
+        "startOffset": 1,
+        "endOffset": 12
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Make sure disabling CSRF protection is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "django",
+        "flask",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "5d2a35ba-a280-4aaa-bd75-5a4d0d62da7d",
+      "rule": "python:S4502",
+      "severity": "CRITICAL",
+      "component": "t-prepare:backend/core/views.py",
+      "project": "t-prepare",
+      "hash": "c889bfdaef69d1992e0729571116a627",
+      "textRange": {
+        "startLine": 447,
+        "endLine": 447,
+        "startOffset": 1,
+        "endOffset": 12
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Make sure disabling CSRF protection is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "django",
+        "flask",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "5f1d2121-7610-4a4e-9131-b70355f785d6",
+      "rule": "python:S4502",
+      "severity": "CRITICAL",
+      "component": "t-prepare:backend/core/views.py",
+      "project": "t-prepare",
+      "hash": "c889bfdaef69d1992e0729571116a627",
+      "textRange": {
+        "startLine": 173,
+        "endLine": 173,
+        "startOffset": 1,
+        "endOffset": 12
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Make sure disabling CSRF protection is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "django",
+        "flask",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "5fde47e5-89c4-445c-87bb-63ba3ec73e9e",
+      "rule": "python:S4502",
+      "severity": "CRITICAL",
+      "component": "t-prepare:backend/core/views.py",
+      "project": "t-prepare",
+      "hash": "c889bfdaef69d1992e0729571116a627",
+      "textRange": {
+        "startLine": 501,
+        "endLine": 501,
+        "startOffset": 1,
+        "endOffset": 12
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Make sure disabling CSRF protection is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "django",
+        "flask",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "60883561-00e8-4c63-a173-58c9cbe66236",
+      "rule": "python:S4502",
+      "severity": "CRITICAL",
+      "component": "t-prepare:backend/core/views.py",
+      "project": "t-prepare",
+      "hash": "c889bfdaef69d1992e0729571116a627",
+      "textRange": {
+        "startLine": 119,
+        "endLine": 119,
+        "startOffset": 1,
+        "endOffset": 12
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Make sure disabling CSRF protection is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "django",
+        "flask",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "632e3e7c-a619-4b10-9c5f-50e3d34dbd3a",
+      "rule": "python:S2245",
+      "severity": "MAJOR",
+      "component": "t-prepare:backend/core/views.py",
+      "project": "t-prepare",
+      "hash": "3809562a1c96d2df24925fc3e18c30cc",
+      "textRange": {
+        "startLine": 313,
+        "endLine": 313,
+        "startOffset": 15,
+        "endOffset": 57
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Make sure that using this pseudorandom number generator is safe here.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "cryptography",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "808e7e9b-e475-46ea-93cd-a765c3cd247b",
+      "rule": "python:S4502",
+      "severity": "CRITICAL",
+      "component": "t-prepare:backend/core/views.py",
+      "project": "t-prepare",
+      "hash": "c889bfdaef69d1992e0729571116a627",
+      "textRange": {
+        "startLine": 99,
+        "endLine": 99,
+        "startOffset": 1,
+        "endOffset": 12
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Make sure disabling CSRF protection is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "django",
+        "flask",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "a35bf4e7-ce9b-49c1-b93e-34f2e17edf97",
+      "rule": "python:S4502",
+      "severity": "CRITICAL",
+      "component": "t-prepare:backend/core/views.py",
+      "project": "t-prepare",
+      "hash": "c889bfdaef69d1992e0729571116a627",
+      "textRange": {
+        "startLine": 159,
+        "endLine": 159,
+        "startOffset": 1,
+        "endOffset": 12
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Make sure disabling CSRF protection is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "django",
+        "flask",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "c4ca2f6f-de6a-4e5a-96cb-5570a75f3718",
+      "rule": "python:S4502",
+      "severity": "CRITICAL",
+      "component": "t-prepare:backend/core/views.py",
+      "project": "t-prepare",
+      "hash": "c889bfdaef69d1992e0729571116a627",
+      "textRange": {
+        "startLine": 332,
+        "endLine": 332,
+        "startOffset": 1,
+        "endOffset": 12
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Make sure disabling CSRF protection is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "django",
+        "flask",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "ca3f0d23-b854-40f3-9c0f-b050bc49cfbb",
+      "rule": "python:S4502",
+      "severity": "CRITICAL",
+      "component": "t-prepare:backend/core/views.py",
+      "project": "t-prepare",
+      "hash": "c889bfdaef69d1992e0729571116a627",
+      "textRange": {
+        "startLine": 258,
+        "endLine": 258,
+        "startOffset": 1,
+        "endOffset": 12
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Make sure disabling CSRF protection is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "django",
+        "flask",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "d1b6c314-1b00-4841-af89-5c8c6f0fa0c4",
+      "rule": "python:S4502",
+      "severity": "CRITICAL",
+      "component": "t-prepare:backend/core/views.py",
+      "project": "t-prepare",
+      "hash": "c889bfdaef69d1992e0729571116a627",
+      "textRange": {
+        "startLine": 492,
+        "endLine": 492,
+        "startOffset": 1,
+        "endOffset": 12
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Make sure disabling CSRF protection is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "django",
+        "flask",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "ed9c16a4-68fe-463e-8b3d-f81cd9498bd2",
+      "rule": "python:S4502",
+      "severity": "CRITICAL",
+      "component": "t-prepare:backend/core/views.py",
+      "project": "t-prepare",
+      "hash": "c889bfdaef69d1992e0729571116a627",
+      "textRange": {
+        "startLine": 222,
+        "endLine": 222,
+        "startOffset": 1,
+        "endOffset": 12
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Make sure disabling CSRF protection is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "django",
+        "flask",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "f0bec59c-45da-48cd-8a5f-958c3e6c9cee",
+      "rule": "python:S8786",
+      "severity": "MAJOR",
+      "component": "t-prepare:tools/extract_pdf_text.py",
+      "project": "t-prepare",
+      "hash": "eeec2bf16c19321d85088a03c9da185f",
+      "textRange": {
+        "startLine": 190,
+        "endLine": 190,
+        "startOffset": 29,
+        "endOffset": 37
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "debt": "20min",
+      "author": "",
+      "tags": [
+        "regex",
+        "performance"
+      ],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "EFFICIENT",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "a809a1b2-9efc-4625-a245-186d4c761ed0",
+      "rule": "css:S4657",
+      "severity": "CRITICAL",
+      "component": "t-prepare:vue-project/src/components/LoginPopUp.vue",
+      "project": "t-prepare",
+      "hash": "bc8c6e3066b3cba4a820d7fa91aea5cb",
+      "textRange": {
+        "startLine": 167,
+        "endLine": 167,
+        "startOffset": 4,
+        "endOffset": 14
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Overridden property \"background-color\" by shorthand \"background\"",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "50f69dfb-24a2-4560-aa77-8462347bc5bc",
+      "rule": "css:S4657",
+      "severity": "CRITICAL",
+      "component": "t-prepare:vue-project/src/components/PopUp.vue",
+      "project": "t-prepare",
+      "hash": "8f271b91199705feca94934b70af1f13",
+      "textRange": {
+        "startLine": 121,
+        "endLine": 121,
+        "startOffset": 2,
+        "endOffset": 12
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Overridden property \"background-color\" by shorthand \"background\"",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "faf1c0fa-30d4-478a-89ec-965965083e03",
+      "rule": "Web:InputWithoutLabelCheck",
+      "severity": "MAJOR",
+      "component": "t-prepare:vue-project/src/components/ReferalPopUp.vue",
+      "project": "t-prepare",
+      "hash": "4e88a0fe90fdf1536b1fd8ae6f056072",
+      "textRange": {
+        "startLine": 5,
+        "endLine": 5,
+        "startOffset": 6,
+        "endOffset": 76
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Add an \"id\" attribute to this input field and associate it with a label.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "accessibility",
+        "wcag2-a"
+      ],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "7d8f3b4b-f2f2-4de1-ba78-fab0e061f49c",
+      "rule": "css:S4657",
+      "severity": "CRITICAL",
+      "component": "t-prepare:vue-project/src/components/UploadPopUp.vue",
+      "project": "t-prepare",
+      "hash": "f004a2890e732b485c8a4f376b9cac7b",
+      "textRange": {
+        "startLine": 196,
+        "endLine": 196,
+        "startOffset": 8,
+        "endOffset": 15
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Overridden property \"padding-left\" by shorthand \"padding\"",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "8fed062e-c249-4255-9514-250b8134a3e1",
+      "rule": "css:S4657",
+      "severity": "CRITICAL",
+      "component": "t-prepare:vue-project/src/components/UploadPopUp.vue",
+      "project": "t-prepare",
+      "hash": "f004a2890e732b485c8a4f376b9cac7b",
+      "textRange": {
+        "startLine": 196,
+        "endLine": 196,
+        "startOffset": 8,
+        "endOffset": 15
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Overridden property \"padding-right\" by shorthand \"padding\"",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "dd1d03fe-7162-4cc5-8a10-5e2375c68c38",
+      "rule": "javascript:S9383",
+      "severity": "MAJOR",
+      "component": "t-prepare:vue-project/src/main.js",
+      "project": "t-prepare",
+      "hash": "4952defe7b087891c862e5284375fead",
+      "textRange": {
+        "startLine": 18,
+        "endLine": 18,
+        "startOffset": 0,
+        "endOffset": 47
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "async",
+        "es2017",
+        "type-dependent",
+        "promise"
+      ],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "bae5875f-5348-4010-afc8-6c2456d08b70",
+      "rule": "Web:InputWithoutLabelCheck",
+      "severity": "MAJOR",
+      "component": "t-prepare:vue-project/src/pages/AdminPanel.vue",
+      "project": "t-prepare",
+      "hash": "c17a53bf77c3a717dfd810403d473dfd",
+      "textRange": {
+        "startLine": 41,
+        "endLine": 41,
+        "startOffset": 16,
+        "endOffset": 95
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Add an \"id\" attribute to this input field and associate it with a label.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "accessibility",
+        "wcag2-a"
+      ],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "4a836557-4e42-4095-a469-375ac7476ebd",
+      "rule": "Web:InputWithoutLabelCheck",
+      "severity": "MAJOR",
+      "component": "t-prepare:vue-project/src/pages/Registration.vue",
+      "project": "t-prepare",
+      "hash": "cdc25cdd05ee25c9ea83a53a4aa750dd",
+      "textRange": {
+        "startLine": 7,
+        "endLine": 14,
+        "startOffset": 10,
+        "endOffset": 12
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Associate a valid label to this input field.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "accessibility",
+        "wcag2-a"
+      ],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "09fa4dff-cab5-43a7-bd8f-610b2c2d188e",
+      "rule": "javascript:S2699",
+      "severity": "BLOCKER",
+      "component": "t-prepare:vue-project/tests/security.spec.js",
+      "project": "t-prepare",
+      "hash": "2d3be931788b95536536eda3b1dc4ba2",
+      "textRange": {
+        "startLine": 5,
+        "endLine": 5,
+        "startOffset": 28,
+        "endOffset": 30
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Add at least one assertion to this test case.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "",
+      "tags": [
+        "chai",
+        "type-dependent",
+        "mocha",
+        "jasmine",
+        "jest",
+        "cypress",
+        "node",
+        "sinon",
+        "tests",
+        "playwright",
+        "editable-source",
+        "bun",
+        "supertest",
+        "vitest"
+      ],
+      "creationDate": "2026-12-17T05:50:21+0000",
+      "updateDate": "2026-12-17T05:53:23+0000",
+      "closeDate": "2026-12-17T05:53:23+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "TESTED",
+      "cleanCodeAttributeCategory": "ADAPTABLE",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "BLOCKER"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    }
+  ],
+  "components": [
+    {
+      "key": "t-prepare:vue-project/src/components/PopUp.vue",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "PopUp.vue",
+      "longName": "vue-project/src/components/PopUp.vue",
+      "path": "vue-project/src/components/PopUp.vue"
+    },
+    {
+      "key": "t-prepare:vue-project/src/main.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "main.js",
+      "longName": "vue-project/src/main.js",
+      "path": "vue-project/src/main.js"
+    },
+    {
+      "key": "t-prepare:backend/core/views.py",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "views.py",
+      "longName": "backend/core/views.py",
+      "path": "backend/core/views.py"
+    },
+    {
+      "key": "t-prepare:vue-project/src/components/ReferalPopUp.vue",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "ReferalPopUp.vue",
+      "longName": "vue-project/src/components/ReferalPopUp.vue",
+      "path": "vue-project/src/components/ReferalPopUp.vue"
+    },
+    {
+      "key": "t-prepare:tools/extract_pdf_text.py",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "extract_pdf_text.py",
+      "longName": "tools/extract_pdf_text.py",
+      "path": "tools/extract_pdf_text.py"
+    },
+    {
+      "key": "t-prepare",
+      "enabled": true,
+      "qualifier": "TRK",
+      "name": "T-Prepare",
+      "longName": "T-Prepare"
+    },
+    {
+      "key": "t-prepare:vue-project/src/pages/Registration.vue",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "Registration.vue",
+      "longName": "vue-project/src/pages/Registration.vue",
+      "path": "vue-project/src/pages/Registration.vue"
+    },
+    {
+      "key": "t-prepare:vue-project/src/pages/AdminPanel.vue",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "AdminPanel.vue",
+      "longName": "vue-project/src/pages/AdminPanel.vue",
+      "path": "vue-project/src/pages/AdminPanel.vue"
+    },
+    {
+      "key": "t-prepare:vue-project/src/components/UploadPopUp.vue",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "UploadPopUp.vue",
+      "longName": "vue-project/src/components/UploadPopUp.vue",
+      "path": "vue-project/src/components/UploadPopUp.vue"
+    },
+    {
+      "key": "t-prepare:vue-project/tests/security.spec.js",
+      "enabled": true,
+      "qualifier": "UTS",
+      "name": "security.spec.js",
+      "longName": "vue-project/tests/security.spec.js",
+      "path": "vue-project/tests/security.spec.js"
+    },
+    {
+      "key": "t-prepare:vue-project/src/components/LoginPopUp.vue",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "LoginPopUp.vue",
+      "longName": "vue-project/src/components/LoginPopUp.vue",
+      "path": "vue-project/src/components/LoginPopUp.vue"
+    }
+  ],
+  "facets": []
+}

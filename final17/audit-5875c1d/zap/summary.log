@@ -1,0 +1,5 @@
+OWASP ZAP 2.17.1 | safe | passive | localhost | 182 HTTP messages | queue 0
+High 0 | Medium 0 | Low 0 | Informational 7
+10111 | Authentication Request Identified | 1
+10112 | Session Management Response Identified | 2
+10109 | Modern Web Application | 4

@@ -1,0 +1,148 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /private/tmp/tp17-tests/bin/python
+cachedir: .pytest_cache
+django: version: 5.2.20, settings: tprepare_backend.test_settings (from ini)
+rootdir: /private/tmp/tpf17/src/backend
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0, anyio-4.16.0, django-4.14.0
+collecting ... collected 111 items
+
+tests/test_api.py::test_oauth_session_bridge_without_external_provider PASSED [  0%]
+tests/test_api.py::test_logout_closes_social_session PASSED              [  1%]
+tests/test_edges.py::test_oauth_existing_email_and_second_user_role PASSED [  2%]
+tests/test_api.py::test_registration_login_duplicate_and_audit PASSED    [  3%]
+tests/test_api.py::test_profile_validation_and_password_change PASSED    [  4%]
+tests/test_api.py::test_upload_update_delete_and_isolation PASSED        [  5%]
+tests/test_api.py::test_invalid_uploads_leave_no_blocks_and_write_audit PASSED [  6%]
+tests/test_api.py::test_scoring_stats_persistence_and_ownership PASSED   [  7%]
+tests/test_api.py::test_test_generation_caps_sample_and_preserves_options PASSED [  8%]
+tests/test_api.py::test_admin_permissions_last_admin_and_backup PASSED   [  9%]
+tests/test_api.py::test_protected_routes_require_session[/auth/me/] PASSED [  9%]
+tests/test_api.py::test_protected_routes_require_session[/subjects/] PASSED [ 10%]
+tests/test_api.py::test_protected_routes_require_session[/results/] PASSED [ 11%]
+tests/test_api.py::test_protected_routes_require_session[/admin/overview/] PASSED [ 12%]
+tests/test_api.py::test_protected_routes_require_session[/audit/] PASSED [ 13%]
+tests/test_api.py::test_protected_routes_require_session[/admin/backup/] PASSED [ 14%]
+tests/test_api.py::test_malformed_identifiers_are_not_found[/subjects/bad/] PASSED [ 15%]
+tests/test_api.py::test_malformed_identifiers_are_not_found[/subjects/bad/stats/] PASSED [ 16%]
+tests/test_api.py::test_malformed_identifiers_are_not_found[/tests/bad/] PASSED [ 17%]
+tests/test_api.py::test_malformed_identifiers_are_not_found[/results/bad/] PASSED [ 18%]
+tests/test_api.py::test_health_and_cors_preflight PASSED                 [ 18%]
+tests/test_api.py::test_csrf_cookie_header_and_origin PASSED             [ 19%]
+tests/test_edges.py::test_extensions_and_size_boundaries[3-json] PASSED  [ 20%]
+tests/test_edges.py::test_extensions_and_size_boundaries[3-txt] PASSED   [ 21%]
+tests/test_edges.py::test_extensions_and_size_boundaries[3-doc] PASSED   [ 22%]
+tests/test_edges.py::test_extensions_and_size_boundaries[3-docx] PASSED  [ 23%]
+tests/test_edges.py::test_extensions_and_size_boundaries[3-pdf] PASSED   [ 24%]
+tests/test_edges.py::test_extensions_and_size_boundaries[4-json] PASSED  [ 25%]
+tests/test_edges.py::test_extensions_and_size_boundaries[4-txt] PASSED   [ 26%]
+tests/test_edges.py::test_extensions_and_size_boundaries[4-doc] PASSED   [ 27%]
+tests/test_edges.py::test_extensions_and_size_boundaries[4-docx] PASSED  [ 27%]
+tests/test_edges.py::test_extensions_and_size_boundaries[4-pdf] PASSED   [ 28%]
+tests/test_edges.py::test_extensions_and_size_boundaries[5-json] PASSED  [ 29%]
+tests/test_edges.py::test_extensions_and_size_boundaries[5-txt] PASSED   [ 30%]
+tests/test_edges.py::test_extensions_and_size_boundaries[5-doc] PASSED   [ 31%]
+tests/test_edges.py::test_extensions_and_size_boundaries[5-docx] PASSED  [ 32%]
+tests/test_edges.py::test_extensions_and_size_boundaries[5-pdf] PASSED   [ 33%]
+tests/test_edges.py::test_corrupt_structured_files[-json] PASSED         [ 34%]
+tests/test_edges.py::test_corrupt_structured_files[-pdf] PASSED          [ 35%]
+tests/test_edges.py::test_corrupt_structured_files[-docx] PASSED         [ 36%]
+tests/test_edges.py::test_corrupt_structured_files[broken content-json] PASSED [ 36%]
+tests/test_edges.py::test_corrupt_structured_files[broken content-pdf] PASSED [ 37%]
+tests/test_edges.py::test_corrupt_structured_files[broken content-docx] PASSED [ 38%]
+tests/test_edges.py::test_empty_text_files[txt] PASSED                   [ 39%]
+tests/test_edges.py::test_empty_text_files[doc] PASSED                   [ 40%]
+tests/test_edges.py::test_real_pdf_with_text PASSED                      [ 41%]
+tests/test_edges.py::test_normalization_items_trim_truncate_and_remove_duplicates PASSED [ 42%]
+tests/test_edges.py::test_serializer_preserves_input_timezone PASSED     [ 43%]
+tests/test_edges.py::test_generation_without_key PASSED                  [ 44%]
+tests/test_edges.py::test_generator_normalizes_incomplete_duplicates_placeholders[wrong0] PASSED [ 45%]
+tests/test_edges.py::test_generator_normalizes_incomplete_duplicates_placeholders[wrong1] PASSED [ 45%]
+tests/test_edges.py::test_generator_normalizes_incomplete_duplicates_placeholders[wrong2] PASSED [ 46%]
+tests/test_edges.py::test_generation_service_error PASSED                [ 47%]
+tests/test_edges.py::test_imported_json_is_generated_and_service_failure_is_atomic PASSED [ 48%]
+tests/test_edges.py::test_oversize_upload_does_not_write PASSED          [ 49%]
+tests/test_edges.py::test_sample_boundaries[1] PASSED                    [ 50%]
+tests/test_edges.py::test_sample_boundaries[9] PASSED                    [ 51%]
+tests/test_edges.py::test_sample_boundaries[10] PASSED                   [ 52%]
+tests/test_edges.py::test_sample_boundaries[11] PASSED                   [ 53%]
+tests/test_edges.py::test_score_database[correct-2] PASSED               [ 54%]
+tests/test_edges.py::test_score_database[wrong-0] PASSED                 [ 54%]
+tests/test_edges.py::test_score_database[mixed-1] PASSED                 [ 55%]
+tests/test_edges.py::test_score_database[omitted-0] PASSED               [ 56%]
+tests/test_edges.py::test_weighted_statistics_and_delete_keeps_history PASSED [ 57%]
+tests/test_edges.py::test_admin_edits_other_block_and_accounts PASSED    [ 58%]
+tests/test_edges.py::test_logout_revokes_only_current_session_and_password_validation_is_atomic PASSED [ 59%]
+tests/test_edges.py::test_cli_backup_uses_isolated_database_and_reports_write_error PASSED [ 60%]
+tests/test_edges.py::test_profile_mutations_are_atomic PASSED            [ 61%]
+tests/test_edges.py::test_all_security_headers_and_foreign_origin PASSED [ 62%]
+tests/test_edges.py::test_subject_creation_reads_and_overview_match_database PASSED [ 63%]
+tests/test_edges.py::test_mutating_invalid_ids_do_not_write[/subjects/bad/tests/-post] PASSED [ 63%]
+tests/test_edges.py::test_mutating_invalid_ids_do_not_write[/tests/bad/submit/-post] PASSED [ 64%]
+tests/test_edges.py::test_mutating_invalid_ids_do_not_write[/admin/users/bad/-put] PASSED [ 65%]
+tests/test_edges.py::test_registration_http_validation_never_writes[payload0] PASSED [ 66%]
+tests/test_edges.py::test_registration_http_validation_never_writes[payload1] PASSED [ 67%]
+tests/test_edges.py::test_registration_http_validation_never_writes[payload2] PASSED [ 68%]
+tests/test_edges.py::test_registration_http_validation_never_writes[payload3] PASSED [ 69%]
+tests/test_edges.py::test_registration_http_validation_never_writes[payload4] PASSED [ 70%]
+tests/test_edges.py::test_multipart_persists_original_answers PASSED     [ 71%]
+tests/test_edges.py::test_zero_stats_and_admin_creates_own_test_on_foreign_block PASSED [ 72%]
+tests/test_edges.py::test_response_headers[get-/api/health/] PASSED      [ 72%]
+tests/test_edges.py::test_response_headers[options-/api/auth/login/] PASSED [ 73%]
+tests/test_edges.py::test_response_headers[get-/missing/] PASSED         [ 74%]
+tests/test_edges.py::test_unique_import_edit_legacy_and_score PASSED     [ 75%]
+tests/test_units.py::test_password_rejects_short_and_single_character_classes[abc1234] PASSED [ 76%]
+tests/test_units.py::test_password_rejects_short_and_single_character_classes[abcdefgh] PASSED [ 77%]
+tests/test_units.py::test_password_rejects_short_and_single_character_classes[12345678] PASSED [ 78%]
+tests/test_units.py::test_password_accepts_exactly_eight_characters PASSED [ 79%]
+tests/test_units.py::test_invalid_identity_never_creates_account[  -a@example.com] PASSED [ 80%]
+tests/test_units.py::test_invalid_identity_never_creates_account[Name-invalid] PASSED [ 81%]
+tests/test_units.py::test_token_valid_expired_malformed_and_disabled PASSED [ 81%]
+tests/test_units.py::test_serialization_handles_nested_identifiers_and_utc_dates PASSED [ 82%]
+tests/test_units.py::test_question_aliases_and_option_padding[payload0] PASSED [ 83%]
+tests/test_units.py::test_question_aliases_and_option_padding[payload1] PASSED [ 84%]
+tests/test_units.py::test_blank_questions_and_missing_answers_are_removed PASSED [ 85%]
+tests/test_units.py::test_upload_validation_checks_inclusive_limit_and_extension PASSED [ 86%]
+tests/test_units.py::test_text_import_splits_questions_and_strips_numbering[txt-1. DNS?\n\n2) HTTP?-expected0] PASSED [ 87%]
+tests/test_units.py::test_text_import_splits_questions_and_strips_numbering[doc-1. HTTP?\xff-expected1] PASSED [ 88%]
+tests/test_units.py::test_docx_import_uses_real_document PASSED          [ 89%]
+tests/test_units.py::test_blank_pdf_yields_no_questions PASSED           [ 90%]
+tests/test_units.py::test_openai_adapter_parses_response_or_preserves_original[not JSON-old] PASSED [ 90%]
+tests/test_units.py::test_openai_adapter_parses_response_or_preserves_original[{"correct_answer": "new", "wrong_answers": ["a", "b", "c", "d"]}-new] PASSED [ 91%]
+tests/test_units.py::test_openai_adapter_parses_response_or_preserves_original[{}-old] PASSED [ 92%]
+tests/test_units.py::test_shuffled_copy_never_mutates_source PASSED      [ 93%]
+tests/test_units.py::test_unique_options_before_truncation[candidates0] PASSED [ 94%]
+tests/test_units.py::test_unique_options_before_truncation[candidates1] PASSED [ 95%]
+tests/test_units.py::test_unique_options_before_truncation[candidates2] PASSED [ 96%]
+tests/test_units.py::test_minimal_options_avoid_fallback_collisions[\u041d\u0435\u0442 \u043f\u0440\u0430\u0432\u0438\u043b\u044c\u043d\u043e\u0433\u043e \u043e\u0442\u0432\u0435\u0442\u0430] PASSED [ 97%]
+tests/test_units.py::test_minimal_options_avoid_fallback_collisions[\u0422\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044f \u0443\u0442\u043e\u0447\u043d\u0435\u043d\u0438\u0435] PASSED [ 98%]
+tests/test_units.py::test_minimal_options_avoid_fallback_collisions[\u0412\u0441\u0435 \u043f\u0435\u0440\u0435\u0447\u0438\u0441\u043b\u0435\u043d\u043d\u043e\u0435 \u043d\u0435\u0432\u0435\u0440\u043d\u043e] PASSED [ 99%]
+tests/test_units.py::test_minimal_options_avoid_fallback_collisions[\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043e\u0447\u043d\u043e \u0434\u0430\u043d\u043d\u044b\u0445] PASSED [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.12.3-final-0 _______________
+
+Name                                       Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------------
+core/__init__.py                               0      0      0      0   100%
+core/apps.py                                   4      0      0      0   100%
+core/management/__init__.py                    0      0      0      0   100%
+core/management/commands/__init__.py           0      0      0      0   100%
+core/management/commands/backup_mongo.py      16      0      0      0   100%
+core/repositories/__init__.py                  0      0      0      0   100%
+core/repositories/mongo.py                    27      0      8      0   100%
+core/security/__init__.py                      0      0      0      0   100%
+core/security/middleware.py                   28      0      4      0   100%
+core/services/__init__.py                      0      0      0      0   100%
+core/services/audit.py                         9      0      2      0   100%
+core/services/auth.py                        118      1     36      2    98%   117->126, 144
+core/services/documents.py                    67      0     30      1    99%   38->43
+core/services/export.py                        4      0      0      0   100%
+core/services/generation.py                   19      0      2      0   100%
+core/views.py                                357      9    100     12    95%   40, 127->132, 151, 164, 225, 260, 269->271, 311, 341, 355, 397, 475->477
+--------------------------------------------------------------------------------------
+TOTAL                                        649     10    182     15    97%
+Coverage XML written to file coverage.xml
+Required test coverage of 80.0% reached. Total coverage: 96.99%
+============================= 111 passed in 13.08s =============================

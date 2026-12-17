@@ -1,0 +1,64 @@
+159.0.8154.60 [ 'final', 'standard' ]
+GET /auth/csrf/ 200
+POST /auth/login/ 200
+GET /subjects/ 200
+TC-01 OK
+GET /auth/csrf/ 200
+POST /auth/logout/ 200
+GET /auth/csrf/ 200
+POST /auth/login/ 401
+TC-02 OK
+GET /auth/csrf/ 200
+POST /auth/login/ 200
+GET /subjects/ 200
+TC-14 OK error, no new block
+GET /subjects/ 200
+GET /auth/csrf/ 200
+POST /subjects/ 201
+TC-03 OK
+GET /auth/csrf/ 200
+PUT /subjects/6b23c2c154891e9c4a5edd53/ 200
+GET /subjects/ 200
+TC-04 OK
+GET /auth/csrf/ 200
+POST /subjects/6b23c2c154891e9c4a5edd53/tests/ 201
+TC-19 OK public snapshot
+GET /auth/csrf/ 200
+POST /tests/6b23c2c354891e9c4a5edd56/submit/ 201
+TC-05 OK 1 50
+GET /subjects/ 200
+TC-21 OK 50% in API history and 1/2 on screen
+GET /auth/csrf/ 200
+POST /subjects/6b23c2c154891e9c4a5edd53/tests/ 503
+TC-27 OK simulated 503, disabled
+GET /subjects/ 200
+GET /auth/csrf/ 200
+POST /auth/logout/ 200
+TC-06 OK 201 200
+TC-07 OK 400 count=1
+TC-08 OK 401
+TC-09 OK 401 200
+TC-10 OK 401 401 401 200
+TC-13 OK 403 without header, 201 through UI
+TC-15 OK 400 count unchanged
+TC-16 OK 201 200 two questions with template answers
+TC-17 OK 404
+TC-18 OK 404 unchanged
+TC-20 OK yes excluded, ordered a b c
+TC-23 OK 403
+GET /auth/csrf/ 200
+POST /auth/login/ 200
+GET /admin/users/ 200
+GET /audit/ 200
+GET /admin/overview/ 200
+GET /admin/backup/ 200
+TC-22 OK counters and audit
+TC-25 OK matched both events to student
+TC-26 OK users, subjects, tests, results, audit
+GET /auth/csrf/ 200
+PUT /admin/users/6b23c2c654891e9c4a5edd67/ 200
+TC-11 OK 401 401
+GET /auth/csrf/ 200
+PUT /admin/users/6b23c2c454891e9c4a5edd5c/ 200
+TC-24 OK admin role and access
+Admin OK
